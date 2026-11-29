@@ -3,8 +3,8 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SR = 44100;
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "sfx");
+const SR = Number(process.env.SR || 48000);
+const OUT = process.env.OUT_DIR || join(dirname(fileURLToPath(import.meta.url)), "..", "public", "sfx");
 mkdirSync(OUT, { recursive: true });
 
 function wav(samples) {
