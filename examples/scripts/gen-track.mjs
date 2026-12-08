@@ -5,11 +5,11 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SR = 44100;
+const SR = Number(process.env.SR || 48000);
 const DUR = 20;
 const N = SR * DUR;
 const out = new Float32Array(N);
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "sfx");
+const OUT = process.env.OUT_DIR || join(dirname(fileURLToPath(import.meta.url)), "..", "public", "sfx");
 mkdirSync(OUT, { recursive: true });
 
 const add = (start, dur, fn) => {
