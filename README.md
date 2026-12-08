@@ -126,6 +126,10 @@ npm run audio            # synthesize the SFX and music, no asset files needed
 npm run render:selffix   # or render:codeedit / render:profile / render:focuscat
 ```
 
+## 📰 Featured in
+
+- [Free Claude Code skills for reels & motion graphics](https://toolsfordevs.app/claude-skills/motion-graphics/claude-remotion-skill), toolsfordevs.app
+
 ## 🤝 Contributing
 
 PRs welcome — new motion patterns, palettes, or fixes. See [CONTRIBUTING.md](CONTRIBUTING.md).
