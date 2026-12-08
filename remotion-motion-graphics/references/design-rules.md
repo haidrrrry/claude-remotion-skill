@@ -48,6 +48,18 @@ More than one glowing element per frame = Vegas. Don't.
 - Transitions: riser into the cut, bass hit ON the cut.
 - Counters: soft tick loop while counting.
 - Music bed at low volume (~0.2–0.3), ducked further under VO.
+- VO sits 10–15 dB above the music bed; duck the bed under VO, never the
+  other way round.
+- Delivery loudness (platforms normalize to it; a video at -30 LUFS plays
+  half as loud as everything around it): -14 LUFS integrated, true peak
+  ≤ -1 dBTP. Normalize with ffmpeg loudnorm, TWO passes — measure, then
+  apply with the measured values:
+  ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -
+  ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true mix-14.wav
+  A single loudnorm invocation is one-pass dynamic normalization, not
+  two-pass: on dynamic material it missed -14 LUFS by 1.8 LU in testing,
+  while the two-pass procedure landed at -13.9 LUFS. Verify the result
+  with `ffmpeg -i mix-14.wav -af ebur128=peak=true -f null -` before delivery.
 - Pick music FIRST when possible; compute framesPerBeat = fps*60/BPM and place
   cuts on beats.
 - Free SFX sources to suggest: Pixabay, Mixkit, freesound.org. A 10-file kit
@@ -79,6 +91,8 @@ lighting, deep shadows, shallow depth of field, 9:16
 - [ ] Pixel gaps (not em) between large text blocks
 - [ ] Holds exist: ≥3 moments of stillness
 - [ ] SFX on major hits, cuts on beat (if audio in scope)
+- [ ] Audio measures -14 LUFS ±2 integrated, true peak ≤ -1 dBTP
+      (ffmpeg ebur128 check; re-run loudnorm if outside)
 - [ ] Text inside safe zone; nothing touching frame edges
 - [ ] Rendered, frames extracted with ffmpeg, every extracted frame visually
       inspected, issues fixed, re-rendered, re-inspected
