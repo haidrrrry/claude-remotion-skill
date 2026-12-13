@@ -8,6 +8,7 @@ Four videos built with the remotion-motion-graphics skill, in one Remotion proje
 | `FocusCatPromo` | 15.5s app promo: pixel-art mascot drawn in code (2-frame walk cycle), animated focus ring, synthesized SFX, warm ambient pad |
 | `SelfFix` | 18.5s "watch this video fix itself": one scene opens deliberately bad (linear easing, flat background, no stagger, no grade) and upgrades live as each rule stamps in |
 | `CodeEdit` | 20s beat-synced code edit: camera inside a syntax-glow code world, zoom punches on beats, RGB-split glitch pass, 3D code-shatter finale, original 120 BPM track |
+| `BirthdayMillionaireClip1`-`BirthdayMillionaireClip5` | Five silent 10s vertical animated scenes; each continuation opens on the previous clip's final frame |
 
 Preview of `FocusCatPromo`. Click it for the MP4 with sound:
 
@@ -20,6 +21,11 @@ npm install
 npm run audio            # writes deterministic 16-bit WAVs into public/sfx/
 npm run studio           # browse all four in Remotion Studio
 npm run render:focuscat  # or render:selffix / render:codeedit / render:profile
+npm run render:birthday:clip1
+npm run render:birthday:clip2
+npm run render:birthday:clip3
+npm run render:birthday:clip4
+npm run render:birthday:clip5
 ```
 
 Verify the way the skill demands, by looking at extracted stills:

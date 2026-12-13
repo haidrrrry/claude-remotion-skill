@@ -1,0 +1,656 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Img,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
+import { birthdayTheme as t } from "./theme";
+
+const W = 1080;
+const H = 1920;
+const clamp = {
+  extrapolateLeft: "clamp" as const,
+  extrapolateRight: "clamp" as const,
+};
+
+const reveal = (frame: number, start: number, end: number) =>
+  interpolate(frame, [start, end], [0, 1], { easing: t.ease.out, ...clamp });
+
+const Defs: React.FC = () => (
+  <defs>
+    <linearGradient id="luxury-marble" x2=".8" y2="1">
+      <stop stopColor="#F6F1E8" />
+      <stop offset=".48" stopColor="#D8D2C7" />
+      <stop offset="1" stopColor="#AFA99E" />
+    </linearGradient>
+    <linearGradient id="night-glass" x2="0" y2="1">
+      <stop stopColor="#14243D" />
+      <stop offset="1" stopColor="#52677D" />
+    </linearGradient>
+    <linearGradient id="party-wall" x2="0" y2="1">
+      <stop stopColor="#15213A" />
+      <stop offset="1" stopColor="#37425A" />
+    </linearGradient>
+    <linearGradient id="balcony-floor" x2="0" y2="1">
+      <stop stopColor="#7E828A" />
+      <stop offset="1" stopColor="#333B48" />
+    </linearGradient>
+    <radialGradient id="warm-light">
+      <stop stopColor="#FFD77A" stopOpacity=".82" />
+      <stop offset="1" stopColor="#F5AA3D" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="city-glow">
+      <stop stopColor="#85B8E5" stopOpacity=".7" />
+      <stop offset="1" stopColor="#5E9BD5" stopOpacity="0" />
+    </radialGradient>
+    <linearGradient id="car-black" x2=".8" y2="1">
+      <stop stopColor="#444952" />
+      <stop offset=".3" stopColor="#15171D" />
+      <stop offset=".8" stopColor="#050609" />
+      <stop offset="1" stopColor="#282B31" />
+    </linearGradient>
+    <linearGradient id="car-silver" x2=".8" y2="1">
+      <stop stopColor="#F1F1EC" />
+      <stop offset=".38" stopColor="#9EA7AC" />
+      <stop offset="1" stopColor="#4A5058" />
+    </linearGradient>
+    <linearGradient id="car-red" x2=".8" y2="1">
+      <stop stopColor="#E77365" />
+      <stop offset=".5" stopColor="#A3222E" />
+      <stop offset="1" stopColor="#4D111A" />
+    </linearGradient>
+    <pattern id="marble-veins" width="270" height="210" patternUnits="userSpaceOnUse">
+      <path d="M-20 142 Q48 104 104 128 T228 100 L292 72 M30 221 Q72 164 129 171 T269 132" fill="none" stroke="#958E82" strokeWidth="3" opacity=".27" />
+      <path d="M130 -20 Q111 31 151 70 T171 167" fill="none" stroke="#FFFFFF" strokeWidth="4" opacity=".28" />
+    </pattern>
+    <filter id="room-shadow" x="-.4" y="-.4" width="1.8" height="1.8">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <clipPath id="car-driver-window">
+      <path d="M302 1060 L707 1074 L728 1360 L292 1360Z" />
+    </clipPath>
+  </defs>
+);
+
+type Face = "happy" | "smile" | "overwhelmed" | "curious" | "relaxed";
+type AlexPose = "walk" | "armsUp" | "glass" | "wave" | "sit" | "drive" | "reach";
+
+const LuxuryAlex: React.FC<{
+  x: number;
+  y: number;
+  scale?: number;
+  pose?: AlexPose;
+  face?: Face;
+  watch?: boolean;
+}> = ({ x, y, scale = 1, pose = "walk", face = "happy", watch = false }) => {
+  const sit = pose === "sit" || pose === "drive";
+  const raised = pose === "armsUp";
+  const holdingGlass = pose === "glass";
+  const wave = pose === "wave";
+  const reach = pose === "reach";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      {!sit ? <ellipse cx="100" cy="374" rx="68" ry="12" fill="#141820" opacity=".22" /> : null}
+      {sit ? (
+        <>
+          <path d="M60 213 L139 210 L172 265 L248 298 L240 321 L147 286 L103 253 L79 323 L55 316Z" fill="#111319" />
+          <path d="M72 306 L52 343 M228 314 L251 344" stroke="#15171C" strokeWidth="9" strokeLinecap="round" />
+          <path d="M45 344 L67 347 M241 345 L264 347" stroke="#15171C" strokeWidth="8" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <path d="M73 221 L127 222 L139 299 L63 299Z" fill="#111319" />
+          <path d="M75 295 L67 357 M126 295 L135 357" fill="none" stroke="#111319" strokeWidth="9" strokeLinecap="round" />
+          <path d="M66 357 L51 366 L81 367 M135 357 L153 366 L122 367" fill="#17191E" stroke="#111319" strokeWidth="5" strokeLinejoin="round" />
+        </>
+      )}
+      <path
+        d={raised
+          ? "M70 128 Q100 113 130 128 L151 218 Q101 236 52 218Z"
+          : "M70 128 Q100 113 130 128 L145 218 Q101 232 56 218Z"}
+        fill="#15171D"
+        stroke="#101116"
+        strokeWidth="7"
+        strokeLinejoin="round"
+      />
+      <path d="M86 134 L100 163 L114 134 L117 218 L83 218Z" fill="#FFFDF8" />
+      <path d="M84 135 Q100 160 117 135" fill="none" stroke="#101116" strokeWidth="6" />
+      <path d="M97 168 L97 218 M105 168 L105 218" stroke="#D3D0C9" strokeWidth="3" />
+      {watch ? <rect x="144" y="205" width="14" height="12" rx="3" fill="#D9B762" /> : null}
+      {raised ? (
+        <>
+          <path d="M69 145 Q42 139 33 104 L20 76 M131 145 Q160 137 173 102 L184 73" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="18" cy="71" r="11" fill="#FFFDF8" />
+          <circle cx="186" cy="68" r="11" fill="#FFFDF8" />
+        </>
+      ) : holdingGlass ? (
+        <>
+          <path d="M70 145 Q46 152 39 186 L31 219 M131 145 Q153 142 160 166 L158 192" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="30" cy="222" r="10" fill="#FFFDF8" />
+          <path d="M150 177 L158 177 L164 213 L144 213Z" fill="#D2E8E8" fillOpacity=".76" stroke="#EEF7F4" strokeWidth="3" />
+          <path d="M146 201 H162" stroke="#E4B765" strokeWidth="4" />
+        </>
+      ) : wave ? (
+        <>
+          <path d="M70 145 Q47 152 39 184 L31 210 M131 145 Q152 137 159 111 L162 81" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="30" cy="214" r="10" fill="#FFFDF8" />
+          <path d="M162 81 L151 67 M162 81 L173 66 M162 81 L162 61" stroke="#FFFDF8" strokeWidth="11" strokeLinecap="round" />
+        </>
+      ) : reach ? (
+        <>
+          <path d="M70 145 Q45 152 38 181 L30 214 M131 145 Q158 147 181 174 L200 187" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="29" cy="219" r="10" fill="#FFFDF8" />
+          <circle cx="203" cy="190" r="10" fill="#FFFDF8" />
+        </>
+      ) : sit ? (
+        <>
+          <path d="M70 145 Q46 152 39 184 L36 206 M131 145 Q154 149 161 181 L170 203" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="35" cy="211" r="10" fill="#FFFDF8" />
+          <circle cx="172" cy="208" r="10" fill="#FFFDF8" />
+        </>
+      ) : (
+        <>
+          <path d="M70 145 Q47 152 39 184 L32 212 M131 145 Q154 151 161 182 L169 209" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="31" cy="217" r="10" fill="#FFFDF8" />
+          <circle cx="171" cy="214" r="10" fill="#FFFDF8" />
+        </>
+      )}
+      <path d="M85 105 L84 134 L116 134 L115 105" fill="#FFFDF8" stroke="#242128" strokeWidth="5" />
+      <circle cx="100" cy="68" r="51" fill="#FFFDF8" stroke="#242128" strokeWidth="8" />
+      <path d="M51 67 Q48 30 77 17 L87 8 L90 20 L111 9 L107 22 Q135 17 151 39 L148 64 L138 54 L130 39 L117 53 L110 37 L90 53 L76 42 L61 65Z" fill="#111116" stroke="#242128" strokeWidth="5" strokeLinejoin="round" />
+      <ellipse cx="88" cy="73" rx="5.5" ry={face === "overwhelmed" ? 9 : 6} fill="#111116" />
+      <ellipse cx="112" cy="73" rx="5.5" ry={face === "overwhelmed" ? 9 : 6} fill="#111116" />
+      <path
+        d={face === "overwhelmed" ? "M78 49 Q87 39 96 48 M105 48 Q116 38 126 48" : "M79 57 Q88 51 97 56 M105 56 Q116 51 126 57"}
+        fill="none"
+        stroke="#242128"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <path
+        d={face === "overwhelmed" ? "M87 99 Q100 88 114 99" : "M85 93 Q101 107 117 92"}
+        fill="none"
+        stroke="#242128"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+};
+
+const JamieCel: React.FC<{ x: number; y: number; scale?: number; sit?: boolean; waving?: boolean }> = ({
+  x,
+  y,
+  scale = 1,
+  sit = false,
+  waving = false,
+}) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    {!sit ? <ellipse cx="100" cy="367" rx="63" ry="11" fill="#111820" opacity=".22" /> : null}
+    {sit ? (
+      <>
+        <path d="M64 211 L133 211 L155 267 L224 292 L217 315 L135 286 L101 257 L79 314 L56 306Z" fill="#273447" />
+        <path d="M64 302 L45 341 M209 311 L232 342" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+      </>
+    ) : (
+      <>
+        <path d="M75 221 L127 221 L138 296 L64 296Z" fill="#263346" />
+        <path d="M77 295 L69 353 M126 295 L135 353" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+        <path d="M68 353 L52 362 L81 364 M135 353 L151 362 L122 364" fill="#20252B" stroke="#20252B" strokeWidth="5" />
+      </>
+    )}
+    <path d="M69 128 Q100 114 131 128 L145 216 Q101 230 55 216Z" fill="#4F9B68" stroke="#242128" strokeWidth="6" />
+    {waving ? (
+      <>
+        <path d="M70 144 Q45 147 36 180 L30 209 M130 145 Q151 139 159 108 L163 79" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+        <path d="M163 79 L151 65 M163 79 L174 65 M163 79 L163 59" stroke="#FFFDF8" strokeWidth="10" strokeLinecap="round" />
+      </>
+    ) : sit ? (
+      <>
+        <path d="M70 144 Q44 152 38 181 L34 204 M131 145 Q155 149 161 180 L169 202" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+        <circle cx="33" cy="210" r="10" fill="#FFFDF8" />
+        <circle cx="171" cy="207" r="10" fill="#FFFDF8" />
+      </>
+    ) : (
+      <>
+        <path d="M70 144 Q45 152 38 181 L32 208 M131 145 Q155 149 162 181 L170 207" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+        <circle cx="31" cy="213" r="10" fill="#FFFDF8" />
+        <circle cx="171" cy="212" r="10" fill="#FFFDF8" />
+      </>
+    )}
+    <path d="M85 108 L84 133 L115 133 L114 108" fill="#FFFDF8" stroke="#242128" strokeWidth="5" />
+    <circle cx="100" cy="68" r="51" fill="#FFFDF8" stroke="#242128" strokeWidth="8" />
+    <path d="M50 68 Q45 36 63 22 Q69 5 88 14 Q104 2 120 17 Q143 10 151 36 Q163 55 145 79 L134 60 L122 67 L110 48 L96 64 L80 47 L66 66Z" fill="#70462F" stroke="#242128" strokeWidth="5" strokeLinejoin="round" />
+    <ellipse cx="88" cy="73" rx="5.5" ry="6" fill="#111116" />
+    <ellipse cx="112" cy="73" rx="5.5" ry="6" fill="#111116" />
+    <path d="M79 56 Q88 50 97 55 M105 55 Q115 49 125 55" fill="none" stroke="#242128" strokeWidth="5" strokeLinecap="round" />
+    <path d="M85 93 Q101 106 117 92" fill="none" stroke="#242128" strokeWidth="5" strokeLinecap="round" />
+  </g>
+);
+
+const Guest: React.FC<{
+  x: number;
+  y: number;
+  scale?: number;
+  color: string;
+  hair: string;
+  phone?: boolean;
+  point?: boolean;
+}> = ({ x, y, scale = 1, color, hair, phone = false, point = false }) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    <ellipse cx="80" cy="329" rx="49" ry="9" fill="#101620" opacity=".23" />
+    <path d="M55 191 L105 191 L116 270 L45 270Z" fill={color} stroke="#242128" strokeWidth="5" />
+    <path d="M56 267 L49 318 M105 267 L112 318" fill="none" stroke="#20252B" strokeWidth="7" strokeLinecap="round" />
+    <path d={point ? "M56 210 Q37 213 28 242 L7 229" : "M56 210 Q34 219 29 251 L25 272"} fill="none" stroke="#20252B" strokeWidth="7" strokeLinecap="round" />
+    <path d={phone ? "M105 210 Q127 215 135 237 L137 256" : "M105 210 Q126 218 131 250 L136 272"} fill="none" stroke="#20252B" strokeWidth="7" strokeLinecap="round" />
+    {phone ? <rect x="128" y="237" width="25" height="43" rx="4" fill="#17191E" stroke="#D2B465" strokeWidth="3" /> : null}
+    <circle cx="80" cy="110" r="40" fill="#FFFDF8" stroke="#242128" strokeWidth="6" />
+    <path d={`M40 107 Q38 74 61 66 L74 55 L83 68 Q111 57 120 83 L117 108 L104 92 L91 101 L77 84 L62 103Z`} fill={hair} stroke="#242128" strokeWidth="4" strokeLinejoin="round" />
+    <ellipse cx="69" cy="112" rx="4" ry="5" fill="#111116" />
+    <ellipse cx="91" cy="112" rx="4" ry="5" fill="#111116" />
+    <path d="M68 131 Q80 140 93 131" fill="none" stroke="#242128" strokeWidth="4" strokeLinecap="round" />
+  </g>
+);
+
+const Car: React.FC<{ x: number; y: number; scale?: number; color: "black" | "silver" | "red"; facing?: "left" | "right" }> = ({
+  x,
+  y,
+  scale = 1,
+  color,
+  facing = "right",
+}) => (
+  <g transform={`translate(${x} ${y}) scale(${facing === "left" ? -scale : scale} ${scale})`}>
+    <ellipse cx="474" cy="361" rx="443" ry="45" fill="#12151B" opacity=".3" filter="url(#room-shadow)" />
+    <path d="M58 254 Q102 193 225 160 L351 78 Q402 43 480 48 L635 81 Q706 107 762 186 L855 222 Q909 238 922 282 L911 333 Q894 371 824 378 L117 378 Q50 370 39 328 L42 282 Q44 264 58 254Z" fill={`url(#car-${color})`} stroke="#111319" strokeWidth="11" />
+    <path d="M256 163 L369 91 Q402 69 474 73 L533 82 L557 168Z" fill="#A3C1C3" stroke="#303840" strokeWidth="9" />
+    <path d="M577 87 L635 103 Q693 126 732 187 L578 177Z" fill="#819FA6" stroke="#303840" strokeWidth="9" />
+    <path d="M563 82 L570 180 M245 178 L741 195" stroke="#20242A" strokeWidth="11" />
+    <path d="M69 274 Q233 252 411 261 Q660 262 892 291" fill="none" stroke="#E7E7DE" strokeWidth="7" opacity=".58" />
+    <path d="M72 276 L160 253 L141 285 L67 304Z" fill="#FFF0B7" />
+    <path d="M824 256 L879 277 L862 300 L811 288Z" fill="#D75D50" />
+    <path d="M195 357 Q204 287 282 287 Q359 289 371 357Z" fill="#111319" stroke="#090A0D" strokeWidth="9" />
+    <path d="M642 357 Q649 287 724 287 Q799 289 810 357Z" fill="#111319" stroke="#090A0D" strokeWidth="9" />
+    <circle cx="283" cy="352" r="44" fill="#9DA2A3" stroke="#050608" strokeWidth="11" />
+    <circle cx="283" cy="352" r="17" fill="#30343A" />
+    <circle cx="725" cy="352" r="44" fill="#9DA2A3" stroke="#050608" strokeWidth="11" />
+    <circle cx="725" cy="352" r="17" fill="#30343A" />
+  </g>
+);
+
+const OpeningImage: React.FC<{ src: string; frame: number }> = ({ src, frame }) => (
+  frame < 10 ? (
+    <AbsoluteFill style={{ opacity: interpolate(frame, [0, 9], [1, 0], clamp) }}>
+      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </AbsoluteFill>
+  ) : null
+);
+
+const MansionEntry: React.FC<{ frame: number }> = ({ frame }) => {
+  const door = reveal(frame, 14, 54);
+  const walk = reveal(frame, 12, 88);
+  const bob = Math.sin(frame / 5) * 4;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <rect width={W} height={H} fill="#E9DABF" />
+      <circle cx="867" cy="286" r="335" fill="url(#warm-light)" />
+      <rect x="0" y="0" width={W} height="1195" fill="#E8DFCF" />
+      <path d="M0 1050 L1080 1010 L1080 1920 H0Z" fill="#73815F" />
+      <path d="M0 1300 L1080 1210 L1080 1920 H0Z" fill="#C5B893" />
+      <path d="M0 1500 L1080 1410 M0 1710 L1080 1620" stroke="#978C72" strokeWidth="7" opacity=".5" />
+      <path d="M58 1140 L111 502 L1032 514 L1087 1159Z" fill="#E5D8C1" stroke="#B8AA91" strokeWidth="12" />
+      <path d="M58 1140 L111 502 L1032 514 L1087 1159Z" fill="url(#marble-veins)" opacity=".55" />
+      <path d="M105 511 L319 237 L966 264 L1037 516" fill="#F4E9D2" stroke="#AB9E88" strokeWidth="13" />
+      <path d="M171 515 L319 304 L946 322 L1002 522Z" fill="#344654" />
+      <path d="M197 515 L344 329 L749 337 L777 537Z" fill="#87AEB0" />
+      <path d="M806 338 L928 341 L978 534 L828 531Z" fill="#93B7B6" />
+      <path d="M789 323 L800 1128 M533 329 L545 1120 M172 543 L1013 550" stroke="#EADFCB" strokeWidth="22" />
+      <g transform={`translate(${door * -225} 0)`}>
+        <path d="M551 541 L794 530 L799 1126 L551 1137Z" fill="#637E86" fillOpacity=".52" stroke="#F7ECD8" strokeWidth="16" />
+        <path d="M803 532 L1030 545 L1046 1137 L808 1126Z" fill="#819DA1" fillOpacity=".48" stroke="#F7ECD8" strokeWidth="16" />
+        <path d="M685 537 L689 1128 M911 538 L926 1136" stroke="#D9CBAE" strokeWidth="8" />
+        <circle cx="777" cy="849" r="9" fill="#D8BE78" />
+      </g>
+      <path d="M65 1212 Q151 1031 217 1217 Q170 1288 65 1212Z M886 1217 Q958 1024 1047 1215 Q995 1285 886 1217Z" fill="#52734C" />
+      <path d="M0 1370 L536 1148 L1080 1361 L1080 1443 L0 1495Z" fill="#D6C9AD" />
+      <LuxuryAlex x={92 + walk * 391} y={1270 - bob} scale={1.04} pose="walk" face="happy" />
+    </svg>
+  );
+};
+
+const MansionInterior: React.FC<{ frame: number }> = ({ frame }) => {
+  const armLift = reveal(frame, 36, 57);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <rect width={W} height={H} fill="#E9E1D2" />
+      <path d="M0 0 H1080 V1230 L0 1405Z" fill="#F4EEE4" />
+      <g>
+        <rect x="38" y="214" width="446" height="843" fill="url(#night-glass)" stroke="#D0C6B4" strokeWidth="20" />
+        <path d="M194 224 V1045 M341 224 V1045 M45 607 H477" stroke="#D8D2C5" strokeWidth="16" />
+        <path d="M55 360 Q174 235 296 344 T476 300" fill="none" stroke="#F3D69D" strokeWidth="5" opacity=".5" />
+        <circle cx="318" cy="436" r="75" fill="url(#city-glow)" />
+      </g>
+      <path d="M0 1141 L1080 1020 V1920 H0Z" fill="url(#luxury-marble)" />
+      <path d="M0 1141 L1080 1020 V1920 H0Z" fill="url(#marble-veins)" opacity=".75" />
+      <path d="M526 1117 L794 369 L1070 1112" fill="#DDD5C8" stroke="#A99F90" strokeWidth="9" />
+      <path d="M520 1090 L786 397 L1047 1087" fill="#F4EEE5" stroke="#B9B0A3" strokeWidth="8" />
+      <path d="M531 1021 L758 1021 L758 1080 L540 1080 M558 948 L758 948 L758 1008 L538 1008 M587 875 L758 875 L758 936 L565 936 M616 802 L758 802 L758 862 L591 862 M644 729 L758 729 L758 789 L618 789 M672 657 L758 657 L758 716 L648 716 M699 586 L758 586 L758 644 L676 644 M726 513 L758 513 L758 573 L703 573" fill="#C5BCAF" stroke="#A39A8E" strokeWidth="5" />
+      <path d="M762 1103 L762 403" stroke="#9D9488" strokeWidth="9" />
+      <g transform={`translate(530 ${armLift * -35})`}>
+        <path d="M540 186 V342 M465 244 H615 M487 186 L593 342 M593 186 L487 342" stroke="#C9A95E" strokeWidth="6" opacity=".85" />
+        <g fill="#FFF2CC" opacity=".9">
+          <circle cx="465" cy="251" r="15" /><circle cx="615" cy="251" r="15" />
+          <circle cx="540" cy="350" r="18" /><circle cx="487" cy="190" r="14" /><circle cx="593" cy="190" r="14" />
+        </g>
+        <circle cx="540" cy="275" r="160" fill="url(#warm-light)" opacity=".23" />
+      </g>
+      <path d="M58 1315 Q172 1257 300 1305 L300 1511 L58 1525Z" fill="#B5A68D" stroke="#756957" strokeWidth="8" />
+      <rect x="72" y="1281" width="211" height="57" rx="18" fill="#735E4F" />
+      <path d="M68 1518 L64 1608 M280 1507 L290 1600" stroke="#655747" strokeWidth="18" />
+      <ellipse cx="655" cy="1617" rx="124" ry="22" fill="#34312B" opacity=".2" />
+      <LuxuryAlex x={480} y={1218} scale={1.22} pose={armLift > .5 ? "armsUp" : "walk"} face="happy" />
+    </svg>
+  );
+};
+
+const MansionGarage: React.FC<{ frame: number }> = ({ frame }) => {
+  const track = reveal(frame, 0, 59);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <rect width={W} height={H} fill="#D7D5D0" />
+      <path d="M0 0 H1080 V250 L0 431Z" fill="#E9E8E3" />
+      <path d="M0 219 L1080 120 V1314 L0 1400Z" fill="#C4C5C3" stroke="#979B9D" strokeWidth="11" />
+      <path d="M38 278 L1044 192 M45 453 L1040 361 M51 633 L1038 534" stroke="#9EA2A3" strokeWidth="9" opacity=".48" />
+      <path d="M86 245 L85 1128 M333 226 L333 1095 M589 204 L589 1074 M851 181 L851 1051" stroke="#ECEBE5" strokeWidth="17" />
+      <path d="M0 1278 L1080 1123 V1920 H0Z" fill="#70777E" />
+      <path d="M0 1278 L1080 1123 V1920 H0Z" fill="url(#marble-veins)" opacity=".6" />
+      <path d="M0 1470 L1080 1326 M0 1700 L1080 1552" stroke="#3B4149" strokeWidth="8" opacity=".53" />
+      <path d="M177 1920 L519 1185 M528 1920 L593 1174 M0 1912 L518 1186 M1080 1874 L594 1174" stroke="#C6C9C6" strokeWidth="7" opacity=".4" />
+      <Car x={-82 - track * 185} y={1055} scale={0.57} color="silver" />
+      <Car x={612 - track * 185} y={1010} scale={0.58} color="red" facing="left" />
+      <Car x={135} y={1370} scale={0.8} color="black" />
+      <LuxuryAlex x={400 + track * 90} y={1178} scale={1.03} pose="walk" face="curious" />
+      <path d="M95 1178 Q540 1085 1008 1178" fill="none" stroke="#F3D38C" strokeWidth="6" opacity=".36" />
+    </svg>
+  );
+};
+
+const DriverCar: React.FC<{ frame: number }> = ({ frame }) => {
+  const settle = 1 + Math.sin(frame / 17) * 0.003;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <rect width={W} height={H} fill="url(#night-glass)" />
+      <path d="M0 815 H1080 V1344 H0Z" fill="#252F3B" />
+      <path d="M27 762 L1055 762 L1055 1296 L27 1296Z" fill="#152234" stroke="#D3CDBE" strokeWidth="18" />
+      <path d="M52 792 H1027 V1271 H52Z" fill="url(#night-glass)" />
+      <path d="M172 797 V1266 M395 797 V1266 M620 797 V1266 M847 797 V1266" stroke="#C7C4BD" strokeWidth="12" />
+      <g fill="#E4C16B">
+        <circle cx="126" cy="1132" r="12" /><circle cx="266" cy="1091" r="10" /><circle cx="346" cy="1158" r="13" />
+        <circle cx="501" cy="1083" r="11" /><circle cx="687" cy="1146" r="12" /><circle cx="759" cy="1079" r="9" /><circle cx="951" cy="1140" r="13" />
+      </g>
+      <path d="M0 1298 L1080 1260 V1920 H0Z" fill="url(#luxury-marble)" />
+      <path d="M0 1298 L1080 1260 V1920 H0Z" fill="url(#marble-veins)" opacity=".64" />
+      <Car x={-103} y={1544} scale={0.48} color="silver" />
+      <Car x={672} y={1530} scale={0.45} color="red" facing="left" />
+      <g transform={`translate(0 0) scale(${settle} 1)`}>
+        <path d="M85 1482 Q132 1277 310 1228 L470 1062 Q534 1011 649 1036 L793 1080 Q862 1104 908 1218 L1036 1283 L1048 1451 Q1027 1541 917 1564 L163 1561 Q84 1548 85 1482Z" fill="url(#car-black)" stroke="#080A0F" strokeWidth="14" />
+        <path d="M323 1232 L480 1083 Q536 1047 634 1067 L694 1088 L730 1254Z" fill="#293642" stroke="#1B222B" strokeWidth="11" />
+        <path d="M751 1093 L786 1105 Q842 1131 879 1229 L751 1244Z" fill="#617F89" stroke="#1B222B" strokeWidth="11" />
+        <g clipPath="url(#car-driver-window)">
+          <LuxuryAlex x={472} y={1047} scale={1.28} pose="drive" face="happy" />
+        </g>
+        <circle cx="623" cy="1304" r="52" fill="none" stroke="#11141A" strokeWidth="13" />
+        <circle cx="623" cy="1304" r="12" fill="#B5B8B8" />
+        <path d="M731 1087 L744 1357 M296 1360 L887 1360" stroke="#14181F" strokeWidth="15" />
+        <path d="M95 1437 Q400 1404 1032 1439" fill="none" stroke="#838991" strokeWidth="9" opacity=".6" />
+        <path d="M236 1542 Q247 1448 332 1448 Q419 1448 432 1544 M719 1541 Q732 1448 817 1448 Q903 1448 916 1541" fill="#101318" stroke="#08090C" strokeWidth="10" />
+        <circle cx="334" cy="1532" r="45" fill="#9DA2A3" stroke="#07090D" strokeWidth="12" />
+        <circle cx="817" cy="1532" r="45" fill="#9DA2A3" stroke="#07090D" strokeWidth="12" />
+        <path d="M109 1384 L214 1360 L190 1395 L100 1416Z" fill="#FFE9A7" />
+        <path d="M962 1376 L1020 1396 L1003 1420 L953 1406Z" fill="#D75D50" />
+      </g>
+    </svg>
+  );
+};
+
+export const BirthdayMillionaireClip3: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#EDE5D5" }}>
+      {frame < 90 ? <MansionEntry frame={frame} /> : null}
+      {frame >= 90 && frame < 150 ? <MansionInterior frame={frame - 90} /> : null}
+      {frame >= 150 && frame < 210 ? <MansionGarage frame={frame - 150} /> : null}
+      {frame >= 210 ? <DriverCar frame={frame - 210} /> : null}
+      <OpeningImage src="birthday/clip2-final.png" frame={frame} />
+    </AbsoluteFill>
+  );
+};
+
+const PartyRoom: React.FC<{ frame: number }> = ({ frame }) => {
+  const crowdShift = reveal(frame, 182, 232);
+  const turn = reveal(frame, 232, 262);
+  const approach = reveal(frame, 253, 299);
+  const crowdOpacity = interpolate(frame, [0, 78, 82, 89], [0, 0, 1, 1], clamp);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <rect width={W} height={H} fill="url(#party-wall)" />
+      <path d="M0 0 H1080 V1208 L0 1318Z" fill="#17243B" />
+      <circle cx="185" cy="346" r="250" fill="url(#warm-light)" opacity=".57" />
+      <circle cx="890" cy="318" r="269" fill="url(#city-glow)" opacity=".36" />
+      <path d="M45 210 L471 164 L471 1084 L45 1161Z" fill="#182B45" stroke="#C6B67E" strokeWidth="18" />
+      <path d="M75 238 L442 199 L442 1058 L75 1125Z" fill="url(#night-glass)" />
+      <path d="M198 226 L198 1102 M329 211 L329 1084 M62 641 L458 600" stroke="#C2B995" strokeWidth="12" />
+      <path d="M62 870 H458 L458 1124 L62 1193Z" fill="#152941" opacity=".7" />
+      <g fill="#F7D884">
+        <circle cx="130" cy="846" r="10" /><circle cx="228" cy="786" r="12" /><circle cx="368" cy="900" r="11" />
+        <circle cx="104" cy="970" r="8" /><circle cx="325" cy="1016" r="9" />
+      </g>
+      <path d="M565 264 L1041 303 L1041 1192 L565 1135Z" fill="#202A3A" stroke="#D0BD83" strokeWidth="17" />
+      <path d="M592 292 L1014 327 L1014 1160 L592 1113Z" fill="#26364B" />
+      <path d="M619 1040 Q754 999 1014 1055 L1014 1159 L619 1115Z" fill="#284D5D" />
+      <path d="M0 1220 L1080 1110 V1920 H0Z" fill="#6C7280" />
+      <path d="M0 1220 L1080 1110 V1920 H0Z" fill="url(#marble-veins)" opacity=".75" />
+      <path d="M0 1490 L1080 1380 M0 1735 L1080 1622" stroke="#293444" strokeWidth="8" opacity=".72" />
+      <path d="M205 1920 L510 1181 M539 1920 L589 1171 M0 1908 L508 1181 M1080 1895 L590 1172" stroke="#DFD7CB" strokeWidth="7" opacity=".38" />
+      <path d="M73 536 H1010 M89 555 H991" stroke="#B99951" strokeWidth="8" />
+      {Array.from({ length: 10 }, (_, i) => (
+        <g key={i}>
+          <path d={`M${116 + i * 95} 557 V${604 + (i % 3) * 17}`} stroke="#B99951" strokeWidth="4" />
+          <circle cx={116 + i * 95} cy={613 + (i % 3) * 17} r="11" fill="#FFE3A0" />
+          <circle cx={116 + i * 95} cy={613 + (i % 3) * 17} r="48" fill="url(#warm-light)" opacity=".4" />
+        </g>
+      ))}
+      <path d="M67 1382 Q249 1325 411 1382 L411 1522 Q236 1573 67 1528Z" fill="#B39872" stroke="#574A3B" strokeWidth="8" />
+      <path d="M80 1344 Q239 1293 397 1344 L411 1400 Q232 1441 67 1400Z" fill="#8D7055" />
+      <path d="M98 1526 L96 1644 M382 1514 L389 1637" stroke="#514435" strokeWidth="22" />
+      <ellipse cx="829" cy="1664" rx="185" ry="32" fill="#252A34" opacity=".25" />
+      <path d="M665 1545 L978 1531 L1004 1571 L640 1588Z" fill="#302C2A" />
+      <path d="M700 1582 L694 1647 M954 1573 L967 1639" stroke="#2B2A2B" strokeWidth="18" />
+      <Guest x={61} y={1073} scale={.67} color="#6B477C" hair="#372B34" />
+      <Guest x={859} y={1040} scale={.73} color="#D6A75F" hair="#281D22" />
+      <g opacity={crowdOpacity}>
+        <Guest x={167 - crowdShift * 75} y={1065} scale={.8} color="#325976" hair="#17191F" phone />
+        <Guest x={702 + crowdShift * 41} y={1030} scale={.76} color="#8B3E46" hair="#4A3025" phone point />
+        <Guest x={522 + crowdShift * 15} y={1005} scale={.68} color="#3C7461" hair="#17191F" point />
+      </g>
+      <LuxuryAlex x={540 - approach * 70} y={1148 + (approach < .5 ? 0 : (1 - approach) * 95)} scale={1.09} pose={approach < .7 ? "glass" : "reach"} face={frame > 154 && frame < 235 ? "overwhelmed" : "happy"} />
+      {approach > .7 ? (
+        <g transform="translate(372 1352)">
+          <path d="M0 0 L19 0 L22 42 L-3 42Z" fill="#D9E7E6" fillOpacity=".75" stroke="#F0F6ED" strokeWidth="3" />
+          <path d="M-1 23 H21" stroke="#E8BD70" strokeWidth="4" />
+        </g>
+      ) : null}
+      <g opacity={reveal(frame, 177, 205)}>
+        <JamieCel x={86} y={1010} scale={.91} waving />
+      </g>
+      <g opacity={turn} transform="translate(0 -10)">
+        <path d="M371 1184 Q324 1150 289 1104" fill="none" stroke="#F5DB9C" strokeWidth="7" strokeLinecap="round" opacity=".75" />
+      </g>
+    </svg>
+  );
+};
+
+export const BirthdayMillionaireClip4: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#17243B" }}>
+      <PartyRoom frame={frame} />
+      <OpeningImage src="birthday/clip3-final.png" frame={frame} />
+    </AbsoluteFill>
+  );
+};
+
+const Balcony: React.FC<{ frame: number }> = ({ frame }) => {
+  const open = reveal(frame, 13, 61);
+  const sit = reveal(frame, 0, 58);
+  const pullBack = interpolate(frame, [210, 299], [1.08, 0.84], { easing: t.ease.inOut, ...clamp });
+  const watchDrop = reveal(frame, 179, 214);
+  const pizzaOpen = reveal(frame, 0, 38);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <rect width={W} height={H} fill="#101B30" />
+      <rect x="0" y="0" width={W} height="1235" fill="url(#night-glass)" />
+      <circle cx="790" cy="446" r="310" fill="url(#city-glow)" opacity=".35" />
+      <path d="M0 877 L1080 783 V1280 L0 1395Z" fill="#13243A" stroke="#E0D3B7" strokeWidth="19" />
+      <path d="M28 911 L1052 821 V1254 L28 1364Z" fill="#1C3048" />
+      <path d="M180 897 V1347 M366 881 V1328 M552 864 V1310 M740 847 V1292 M922 831 V1272" stroke="#C7BFAF" strokeWidth="13" />
+      <path d="M32 1137 Q158 1094 289 1144 V1320 L32 1354Z M565 1072 Q711 1028 869 1077 V1278 L565 1308Z" fill="#17283C" />
+      <g fill="#F6C96C">
+        <circle cx="95" cy="1209" r="10" /><circle cx="239" cy="1166" r="11" /><circle cx="341" cy="1241" r="8" />
+        <circle cx="641" cy="1174" r="11" /><circle cx="797" cy="1136" r="8" /><circle cx="976" cy="1202" r="11" />
+      </g>
+      <rect x="0" y="0" width="470" height="1296" fill="#DAB66D" opacity=".16" />
+      <path d="M0 0 H455 L502 1211 L0 1316Z" fill="#F6E4C3" opacity=".19" />
+      <path d="M0 1323 L1080 1218 V1920 H0Z" fill="url(#balcony-floor)" />
+      <path d="M0 1530 L1080 1434 M0 1764 L1080 1660" stroke="#222C3A" strokeWidth="8" opacity=".58" />
+      <path d="M0 1918 L370 1309 M397 1920 L543 1290 M1080 1915 L676 1277" stroke="#AEB0B1" strokeWidth="6" opacity=".24" />
+      <g opacity={open}>
+        <path d="M441 148 L702 148 L702 1107 L441 1111Z" fill="#26394F" fillOpacity=".6" stroke="#D7C59F" strokeWidth="15" />
+        <path d="M721 148 L1044 148 L1044 1105 L721 1107Z" fill="#1E3249" fillOpacity=".57" stroke="#D7C59F" strokeWidth="15" />
+        <path d="M705 154 V1110 M868 157 V1108" stroke="#D7C59F" strokeWidth="9" />
+        <circle cx="681" cy="677" r="8" fill="#D4B96F" />
+      </g>
+      <g transform={`translate(0 0) scale(${pullBack})`}>
+        <path d="M477 1465 Q551 1415 641 1456 L641 1558 Q553 1591 477 1554Z" fill="#4B4137" stroke="#252627" strokeWidth="8" />
+        <path d="M482 1554 L478 1647 M628 1556 L641 1649" stroke="#28282A" strokeWidth="19" />
+        <path d="M663 1443 Q744 1409 811 1448 L811 1550 Q746 1582 663 1547Z" fill="#48433D" stroke="#252627" strokeWidth="8" />
+        <path d="M675 1546 L669 1641 M799 1547 L811 1644" stroke="#28282A" strokeWidth="19" />
+        <LuxuryAlex x={486} y={1193 + (1 - sit) * 94} scale={.91} pose="sit" face="relaxed" watch />
+        <JamieCel x={653} y={1192 + (1 - sit) * 94} scale={.88} sit />
+        <path d="M482 1461 L851 1431 L904 1481 L449 1519Z" fill="#674A35" stroke="#382D25" strokeWidth="8" />
+        <path d="M508 1509 L500 1608 M834 1489 L846 1595" stroke="#392E25" strokeWidth="18" />
+        <g opacity={1 - pizzaOpen}>
+          <path d="M558 1409 L811 1394 L829 1464 L549 1483Z" fill="#BD976B" stroke="#5E4937" strokeWidth="7" />
+          <path d="M578 1414 L794 1401 L798 1434 L572 1449Z" fill="#A27A51" />
+        </g>
+        <g opacity={pizzaOpen}>
+          <path d="M563 1417 L617 1346 L778 1338 L825 1414Z" fill="#A8794E" stroke="#614932" strokeWidth="7" />
+          <path d="M571 1416 Q679 1387 809 1410 L830 1459 L550 1483Z" fill="#E0C18C" stroke="#624D38" strokeWidth="7" />
+          <ellipse cx="692" cy="1416" rx="113" ry="37" fill="#C85439" stroke="#744127" strokeWidth="7" />
+          <ellipse cx="692" cy="1412" rx="97" ry="29" fill="#F2D584" />
+          <g fill="#A64332">
+            <circle cx="640" cy="1405" r="8" /><circle cx="679" cy="1426" r="8" /><circle cx="722" cy="1402" r="9" />
+            <circle cx="754" cy="1420" r="7" /><circle cx="653" cy="1424" r="6" /><circle cx="704" cy="1399" r="6" />
+          </g>
+          <g fill="#587344">
+            <circle cx="676" cy="1404" r="4" /><circle cx="733" cy="1430" r="4" /><circle cx="624" cy="1417" r="4" />
+          </g>
+        </g>
+        <ellipse cx="527" cy="1472" rx="40" ry="13" fill="#F5EEE1" stroke="#5B4B3A" strokeWidth="5" />
+        <ellipse cx="832" cy="1448" rx="40" ry="13" fill="#F5EEE1" stroke="#5B4B3A" strokeWidth="5" />
+        <g transform={`translate(${820 + watchDrop * 27} ${1393 + watchDrop * 18}) rotate(-14)`}>
+          <path d="M0 13 Q24 0 46 12 L42 33 Q22 39 1 32Z" fill="#D5B45E" stroke="#463D2E" strokeWidth="4" />
+          <circle cx="23" cy="21" r="8" fill="#263341" />
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+const BalconyArrival: React.FC<{ frame: number }> = ({ frame }) => {
+  const walk = reveal(frame, 17, 85);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <Defs />
+      <rect width={W} height={H} fill="#101B30" />
+      <rect width={W} height="1195" fill="url(#night-glass)" />
+      <circle cx="785" cy="381" r="319" fill="url(#city-glow)" opacity=".4" />
+      <path d="M24 148 L1052 148 L1052 1224 L24 1328Z" fill="#17283F" stroke="#D3C5A6" strokeWidth="19" />
+      <path d="M50 178 L1026 178 L1026 1192 L50 1284Z" fill="#23374E" />
+      <path d="M218 164 V1268 M469 159 V1244 M720 157 V1220 M899 157 V1200 M38 758 L1037 708" stroke="#D1C4AC" strokeWidth="14" />
+      <path d="M56 987 Q197 933 366 984 V1254 L56 1283Z M732 921 Q865 884 1016 925 V1188 L732 1215Z" fill="#152941" />
+      <g fill="#F2C96F">
+        <circle cx="116" cy="1079" r="11" /><circle cx="319" cy="1099" r="9" /><circle cx="808" cy="1035" r="12" />
+        <circle cx="971" cy="1088" r="10" /><circle cx="585" cy="1138" r="9" />
+      </g>
+      <path d="M0 1280 L1080 1172 V1920 H0Z" fill="url(#balcony-floor)" />
+      <path d="M0 1515 L1080 1406 M0 1753 L1080 1642" stroke="#202B39" strokeWidth="8" opacity=".54" />
+      <path d="M0 1918 L370 1271 M430 1920 L551 1248 M1080 1914 L665 1236" stroke="#B6B7B6" strokeWidth="6" opacity=".27" />
+      <path d="M205 1392 Q358 1342 509 1395 L509 1534 Q358 1575 205 1530Z" fill="#4B4137" stroke="#252627" strokeWidth="8" />
+      <path d="M212 1528 L206 1637 M493 1523 L503 1634" stroke="#28282A" strokeWidth="20" />
+      <path d="M559 1374 Q701 1332 828 1381 L828 1520 Q697 1561 559 1518Z" fill="#48433D" stroke="#252627" strokeWidth="8" />
+      <path d="M571 1515 L565 1627 M816 1517 L826 1628" stroke="#28282A" strokeWidth="20" />
+      <LuxuryAlex x={165 + walk * 102} y={1139} scale=".91" pose="walk" face="happy" />
+      <JamieCel x={604 + walk * 105} y={1139} scale=".88" waving />
+      <path d="M454 1664 L599 1652" stroke="#D8C9AC" strokeWidth="7" opacity=".4" />
+    </svg>
+  );
+};
+
+const BalconyClose: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+    <Defs />
+    <rect width={W} height={H} fill="url(#night-glass)" />
+    <path d="M0 0 H1080 V1200 L0 1300Z" fill="#192B42" />
+    <path d="M0 1260 L1080 1190 V1920 H0Z" fill="#4B515B" />
+    <circle cx="872" cy="390" r="300" fill="url(#city-glow)" opacity=".48" />
+    <path d="M32 177 L436 177 L436 908 L32 908Z" fill="#B48C4F" opacity=".38" />
+    <path d="M52 204 L416 204 L416 882 L52 882Z" fill="#F1C773" opacity=".18" />
+    <g fill="#FFD47A" opacity=".8">
+      <circle cx="123" cy="320" r="11" /><circle cx="191" cy="366" r="9" /><circle cx="264" cy="316" r="12" />
+      <circle cx="341" cy="385" r="10" /><circle cx="151" cy="462" r="9" /><circle cx="305" cy="492" r="11" />
+    </g>
+    <g fill="#F2C96F">
+      <circle cx="724" cy="754" r="13" /><circle cx="865" cy="828" r="11" /><circle cx="957" cy="699" r="10" />
+      <circle cx="635" cy="925" r="9" /><circle cx="1006" cy="1030" r="13" />
+    </g>
+    <Guest x={72} y={581} scale={.72} color="#98634E" hair="#201C25" />
+    <Guest x={301} y={566} scale={.67} color="#38596B" hair="#402D28" />
+    <JamieCel x={684} y={976} scale={.62} sit />
+    <path d="M132 889 Q312 832 497 884 L497 1054 Q305 1103 132 1050Z" fill="#28364A" />
+    <path d="M523 849 Q713 804 907 864 L907 1038 Q711 1092 523 1034Z" fill="#25364C" />
+    <path d="M125 1245 Q347 1190 538 1252 L538 1503 Q336 1557 125 1501Z" fill="#15191F" stroke="#0C1017" strokeWidth="14" />
+    <path d="M216 1265 L295 1131 Q330 1082 406 1094 L456 1111 L467 1306Z" fill="#15171D" stroke="#101116" strokeWidth="8" />
+    <path d="M469 1113 L524 1127 Q582 1157 607 1265 L481 1286Z" fill="#FFFDF8" stroke="#242128" strokeWidth="8" />
+    <circle cx="378" cy="1080" r="108" fill="#FFFDF8" stroke="#242128" strokeWidth="11" />
+    <path d="M272 1080 Q267 1010 315 979 L339 949 L359 971 L399 944 L395 972 Q469 967 484 1037 L474 1083 L449 1050 L424 1029 L406 1052 L380 1019 L351 1049 L324 1027 L287 1072Z" fill="#111116" stroke="#242128" strokeWidth="7" strokeLinejoin="round" />
+    <ellipse cx="345" cy="1081" rx="11" ry="13" fill="#111116" />
+    <ellipse cx="405" cy="1081" rx="11" ry="13" fill="#111116" />
+    <path d="M344 1124 Q380 1150 416 1123" fill="none" stroke="#242128" strokeWidth="8" strokeLinecap="round" />
+    <path d="M300 1263 Q280 1304 258 1348 M473 1252 Q514 1266 532 1310" fill="none" stroke="#111319" strokeWidth="12" strokeLinecap="round" />
+    <path d="M520 1301 Q532 1295 542 1304 L540 1322 L520 1327Z" fill="#D6B761" stroke="#54462F" strokeWidth="4" />
+    <path d="M258 1348 Q315 1316 375 1351 L365 1370 L250 1372Z" fill="#F0BE5F" stroke="#594631" strokeWidth="7" />
+    <path d="M515 1304 Q535 1277 555 1295 Q567 1316 545 1330Z" fill="#F0BE5F" stroke="#594631" strokeWidth="6" />
+    <path d="M77 1568 L1005 1472" stroke="#E4D7BD" strokeWidth="10" opacity=".54" />
+  </svg>
+);
+
+export const BirthdayMillionaireClip5: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#121E32" }}>
+      {frame < 90 ? <BalconyArrival frame={frame} /> : null}
+      {frame >= 90 && frame < 150 ? <Balcony frame={frame - 90} /> : null}
+      {frame >= 150 && frame < 210 ? <BalconyClose frame={frame - 150} /> : null}
+      {frame >= 210 ? <Balcony frame={frame} /> : null}
+      <OpeningImage src="birthday/clip4-final.png" frame={frame} />
+    </AbsoluteFill>
+  );
+};

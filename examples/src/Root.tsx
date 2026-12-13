@@ -13,6 +13,16 @@ import { Hook } from "./scenes/Hook";
 import { Bio } from "./scenes/Bio";
 import { Ships } from "./scenes/Ships";
 import { CTA } from "./scenes/CTA";
+import {
+  BirthdayMillionaireClip1,
+  BirthdayMillionaireClip2,
+  BIRTHDAY_VIDEO_FRAMES,
+} from "./birthday/BirthdayMillionaire";
+import {
+  BirthdayMillionaireClip3,
+  BirthdayMillionaireClip4,
+  BirthdayMillionaireClip5,
+} from "./birthday/BirthdayContinuations";
 
 loadDisplay();
 loadBody();
@@ -97,6 +107,46 @@ export const Root: React.FC = () => (
       fps={FPS}
       width={1920}
       height={1080}
+    />
+    <Composition
+      id="BirthdayMillionaireClip1"
+      component={BirthdayMillionaireClip1}
+      durationInFrames={BIRTHDAY_VIDEO_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BirthdayMillionaireClip2"
+      component={BirthdayMillionaireClip2}
+      durationInFrames={BIRTHDAY_VIDEO_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BirthdayMillionaireClip3"
+      component={BirthdayMillionaireClip3}
+      durationInFrames={BIRTHDAY_VIDEO_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BirthdayMillionaireClip4"
+      component={BirthdayMillionaireClip4}
+      durationInFrames={BIRTHDAY_VIDEO_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BirthdayMillionaireClip5"
+      component={BirthdayMillionaireClip5}
+      durationInFrames={BIRTHDAY_VIDEO_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
     />
   </>
 );
