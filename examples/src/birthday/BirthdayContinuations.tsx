@@ -138,15 +138,21 @@ const LuxuryAlex: React.FC<{
   face?: Face;
   watch?: boolean;
   facingLeft?: boolean;
-}> = ({ x, y, scale = 1, pose = "walk", face = "happy", watch = false, facingLeft = false }) => {
+  frame?: number;
+}> = ({ x, y, scale = 1, pose = "walk", face = "happy", watch = false, facingLeft = false, frame = 0 }) => {
   const sit = pose === "sit" || pose === "drive";
   const raised = pose === "armsUp";
   const holdingGlass = pose === "glass";
   const wave = pose === "wave";
   const reach = pose === "reach";
+  const stride = pose === "walk" ? Math.sin((frame * Math.PI) / 12) : 0;
+  const bounce = pose === "walk"
+    ? Math.max(0, Math.sin((frame * Math.PI) / 6)) * 4
+    : Math.sin(frame / 18) * 1.5;
   return (
     <g transform={`translate(${x + (facingLeft ? 200 * scale : 0)} ${y}) scale(${facingLeft ? -scale : scale} ${scale})`}>
       {!sit ? <ellipse cx="100" cy="374" rx="68" ry="12" fill="#141820" opacity=".22" /> : null}
+      <g transform={`translate(0 ${-bounce})`}>
       {sit ? (
         <>
           <path d="M60 213 L139 210 L172 265 L248 298 L240 321 L147 286 L103 253 L79 323 L55 316Z" fill="#111319" />
@@ -156,8 +162,14 @@ const LuxuryAlex: React.FC<{
       ) : (
         <>
           <path d="M73 221 L127 222 L139 299 L63 299Z" fill="#111319" />
-          <path d="M75 295 L67 357 M126 295 L135 357" fill="none" stroke="#111319" strokeWidth="9" strokeLinecap="round" />
-          <path d="M66 357 L51 366 L81 367 M135 357 L153 366 L122 367" fill="#17191E" stroke="#111319" strokeWidth="5" strokeLinejoin="round" />
+          <g transform={`rotate(${stride * 12} 75 295)`}>
+            <path d="M75 295 L67 357" fill="none" stroke="#111319" strokeWidth="9" strokeLinecap="round" />
+            <path d="M66 357 L51 366 L81 367" fill="#17191E" stroke="#111319" strokeWidth="5" strokeLinejoin="round" />
+          </g>
+          <g transform={`rotate(${-stride * 12} 126 295)`}>
+            <path d="M126 295 L135 357" fill="none" stroke="#111319" strokeWidth="9" strokeLinecap="round" />
+            <path d="M135 357 L153 366 L122 367" fill="#17191E" stroke="#111319" strokeWidth="5" strokeLinejoin="round" />
+          </g>
         </>
       )}
       <path
@@ -206,9 +218,14 @@ const LuxuryAlex: React.FC<{
         </>
       ) : (
         <>
-          <path d="M70 145 Q47 152 39 184 L32 212 M131 145 Q154 151 161 182 L169 209" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
-          <circle cx="31" cy="217" r="10" fill="#FFFDF8" />
-          <circle cx="171" cy="214" r="10" fill="#FFFDF8" />
+          <g transform={`rotate(${-stride * 9} 70 145)`}>
+            <path d="M70 145 Q47 152 39 184 L32 212" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="31" cy="217" r="10" fill="#FFFDF8" />
+          </g>
+          <g transform={`rotate(${stride * 9} 131 145)`}>
+            <path d="M131 145 Q154 151 161 182 L169 209" fill="none" stroke="#111319" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="171" cy="214" r="10" fill="#FFFDF8" />
+          </g>
         </>
       )}
       <path d="M85 105 L84 134 L116 134 L115 105" fill="#FFFDF8" stroke="#242128" strokeWidth="5" />
@@ -230,19 +247,26 @@ const LuxuryAlex: React.FC<{
         strokeWidth="5"
         strokeLinecap="round"
       />
+      </g>
     </g>
   );
 };
 
-const JamieCel: React.FC<{ x: number; y: number; scale?: number; sit?: boolean; waving?: boolean }> = ({
+const JamieCel: React.FC<{ x: number; y: number; scale?: number; sit?: boolean; waving?: boolean; frame?: number }> = ({
   x,
   y,
   scale = 1,
   sit = false,
   waving = false,
-}) => (
+  frame = 0,
+}) => {
+  const stride = Math.sin((frame * Math.PI) / 12);
+  const bounce = Math.max(0, Math.sin((frame * Math.PI) / 6)) * 3 + Math.sin(frame / 18);
+  const wave = Math.sin((frame * Math.PI) / 9) * 11;
+  return (
   <g transform={`translate(${x} ${y}) scale(${scale})`}>
     {!sit ? <ellipse cx="100" cy="367" rx="63" ry="11" fill="#111820" opacity=".22" /> : null}
+    <g transform={`translate(0 ${-bounce})`}>
     {sit ? (
       <>
         <path d="M64 211 L133 211 L155 267 L224 292 L217 315 L135 286 L101 257 L79 314 L56 306Z" fill="#273447" />
@@ -251,15 +275,23 @@ const JamieCel: React.FC<{ x: number; y: number; scale?: number; sit?: boolean; 
     ) : (
       <>
         <path d="M75 221 L127 221 L138 296 L64 296Z" fill="#263346" />
-        <path d="M77 295 L69 353 M126 295 L135 353" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
-        <path d="M68 353 L52 362 L81 364 M135 353 L151 362 L122 364" fill="#20252B" stroke="#20252B" strokeWidth="5" />
+        <g transform={`rotate(${stride * 11} 77 295)`}>
+          <path d="M77 295 L69 353" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+          <path d="M68 353 L52 362 L81 364" fill="#20252B" stroke="#20252B" strokeWidth="5" />
+        </g>
+        <g transform={`rotate(${-stride * 11} 126 295)`}>
+          <path d="M126 295 L135 353" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+          <path d="M135 353 L151 362 L122 364" fill="#20252B" stroke="#20252B" strokeWidth="5" />
+        </g>
       </>
     )}
     <path d="M69 128 Q100 114 131 128 L145 216 Q101 230 55 216Z" fill="#4F9B68" stroke="#242128" strokeWidth="6" />
     {waving ? (
       <>
         <path d="M70 144 Q45 147 36 180 L30 209 M130 145 Q151 139 159 108 L163 79" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
-        <path d="M163 79 L151 65 M163 79 L174 65 M163 79 L163 59" stroke="#FFFDF8" strokeWidth="10" strokeLinecap="round" />
+        <g transform={`rotate(${wave} 163 79)`}>
+          <path d="M163 79 L151 65 M163 79 L174 65 M163 79 L163 59" stroke="#FFFDF8" strokeWidth="10" strokeLinecap="round" />
+        </g>
       </>
     ) : sit ? (
       <>
@@ -269,9 +301,14 @@ const JamieCel: React.FC<{ x: number; y: number; scale?: number; sit?: boolean; 
       </>
     ) : (
       <>
-        <path d="M70 144 Q45 152 38 181 L32 208 M131 145 Q155 149 162 181 L170 207" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
-        <circle cx="31" cy="213" r="10" fill="#FFFDF8" />
-        <circle cx="171" cy="212" r="10" fill="#FFFDF8" />
+        <g transform={`rotate(${-stride * 8} 70 144)`}>
+          <path d="M70 144 Q45 152 38 181 L32 208" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="31" cy="213" r="10" fill="#FFFDF8" />
+        </g>
+        <g transform={`rotate(${stride * 8} 131 145)`}>
+          <path d="M131 145 Q155 149 162 181 L170 207" fill="none" stroke="#20252B" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="171" cy="212" r="10" fill="#FFFDF8" />
+        </g>
       </>
     )}
     <path d="M85 108 L84 133 L115 133 L114 108" fill="#FFFDF8" stroke="#242128" strokeWidth="5" />
@@ -281,8 +318,10 @@ const JamieCel: React.FC<{ x: number; y: number; scale?: number; sit?: boolean; 
     <ellipse cx="112" cy="73" rx="5.5" ry="6" fill="#111116" />
     <path d="M79 56 Q88 50 97 55 M105 55 Q115 49 125 55" fill="none" stroke="#242128" strokeWidth="5" strokeLinecap="round" />
     <path d="M85 93 Q101 106 117 92" fill="none" stroke="#242128" strokeWidth="5" strokeLinecap="round" />
+    </g>
   </g>
-);
+  );
+};
 
 const Guest: React.FC<{
   x: number;
@@ -369,7 +408,7 @@ const MansionEntry: React.FC<{ frame: number }> = ({ frame }) => {
       </g>
       <path d="M65 1212 Q151 1031 217 1217 Q170 1288 65 1212Z M886 1217 Q958 1024 1047 1215 Q995 1285 886 1217Z" fill="#52734C" />
       <path d="M0 1370 L536 1148 L1080 1361 L1080 1443 L0 1495Z" fill="#D6C9AD" />
-      <LuxuryAlex x={92 + walk * 391} y={1270 - bob} scale={1.04} pose="walk" face="happy" />
+      <LuxuryAlex x={92 + walk * 391} y={1270 - bob} scale={1.04} pose="walk" face="happy" frame={frame} />
     </svg>
   );
 };
@@ -405,7 +444,7 @@ const MansionInterior: React.FC<{ frame: number }> = ({ frame }) => {
       <rect x="72" y="1281" width="211" height="57" rx="18" fill="#735E4F" />
       <path d="M68 1518 L64 1608 M280 1507 L290 1600" stroke="#655747" strokeWidth="18" />
       <ellipse cx="655" cy="1617" rx="124" ry="22" fill="#34312B" opacity=".2" />
-      <LuxuryAlex x={480} y={1218} scale={1.22} pose={armLift > .5 ? "armsUp" : "walk"} face="happy" />
+      <LuxuryAlex x={480} y={1218} scale={1.22} pose={armLift > .5 ? "armsUp" : "walk"} face="happy" frame={frame} />
     </svg>
   );
 };
@@ -427,7 +466,7 @@ const MansionGarage: React.FC<{ frame: number }> = ({ frame }) => {
       <Car x={-82 - track * 185} y={1055} scale={0.57} color="silver" />
       <Car x={612 - track * 185} y={1010} scale={0.58} color="red" facing="left" />
       <Car x={135} y={1370} scale={0.8} color="black" />
-      <LuxuryAlex x={400 + track * 90} y={1178} scale={1.03} pose="walk" face="curious" />
+      <LuxuryAlex x={400 + track * 90} y={1178} scale={1.03} pose="walk" face="curious" frame={frame} />
       <path d="M95 1178 Q540 1085 1008 1178" fill="none" stroke="#F3D38C" strokeWidth="6" opacity=".36" />
     </svg>
   );
@@ -456,7 +495,7 @@ const DriverCar: React.FC<{ frame: number }> = ({ frame }) => {
         <path d="M323 1232 L480 1083 Q536 1047 634 1067 L694 1088 L730 1254Z" fill="#293642" stroke="#1B222B" strokeWidth="11" />
         <path d="M751 1093 L786 1105 Q842 1131 879 1229 L751 1244Z" fill="#617F89" stroke="#1B222B" strokeWidth="11" />
         <g clipPath="url(#car-driver-window)">
-          <LuxuryAlex x={472} y={1047} scale={1.28} pose="drive" face="happy" />
+          <LuxuryAlex x={472} y={1047} scale={1.28} pose="drive" face="happy" frame={frame} />
         </g>
         <circle cx="623" cy="1304" r="52" fill="none" stroke="#11141A" strokeWidth="13" />
         <circle cx="623" cy="1304" r="12" fill="#B5B8B8" />
@@ -554,6 +593,7 @@ const PartyRoom: React.FC<{ frame: number; walkout?: number }> = ({ frame, walko
         pose={walkout > 0 ? (walkout > 0.85 ? "reach" : "walk") : (approach < .7 ? "glass" : "reach")}
         face={frame > 154 && frame < 235 ? "overwhelmed" : "happy"}
         facingLeft={walkout > 0 ? walkout < 0.42 : approach > .7}
+        frame={walkout * 60}
       />
       {approach > .7 ? (
         <g transform="translate(340 1352)">
@@ -562,7 +602,7 @@ const PartyRoom: React.FC<{ frame: number; walkout?: number }> = ({ frame, walko
         </g>
       ) : null}
       <g opacity={reveal(frame, 177, 205)}>
-        <JamieCel x={jamieX} y={1056} scale={.82} waving={walkout < 0.07} />
+        <JamieCel x={jamieX} y={1056} scale={.82} waving={walkout < 0.07} frame={walkout * 60} />
       </g>
       <g opacity={turn} transform="translate(0 -10)">
         <path d="M371 1184 Q324 1150 289 1104" fill="none" stroke="#F5DB9C" strokeWidth="7" strokeLinecap="round" opacity=".75" />
@@ -617,8 +657,8 @@ const Balcony: React.FC<{ frame: number }> = ({ frame }) => {
         <path d="M482 1554 L478 1647 M628 1556 L641 1649" stroke="#28282A" strokeWidth="19" />
         <path d="M663 1443 Q744 1409 811 1448 L811 1550 Q746 1582 663 1547Z" fill="#48433D" stroke="#252627" strokeWidth="8" />
         <path d="M675 1546 L669 1641 M799 1547 L811 1644" stroke="#28282A" strokeWidth="19" />
-        <LuxuryAlex x={486} y={1193 + (1 - sit) * 94} scale={.91} pose="sit" face="relaxed" watch />
-        <JamieCel x={653} y={1192 + (1 - sit) * 94} scale={.88} sit />
+        <LuxuryAlex x={486} y={1193 + (1 - sit) * 94} scale={.91} pose="sit" face="relaxed" watch frame={frame} />
+        <JamieCel x={653} y={1192 + (1 - sit) * 94} scale={.88} sit frame={frame} />
         <path d="M482 1461 L851 1431 L904 1481 L449 1519Z" fill="#674A35" stroke="#382D25" strokeWidth="8" />
         <path d="M508 1509 L500 1608 M834 1489 L846 1595" stroke="#392E25" strokeWidth="18" />
         <path d="M571 1416 Q679 1387 809 1410 L830 1459 L550 1483Z" fill="#E0C18C" stroke="#624D38" strokeWidth="7" />
@@ -671,8 +711,8 @@ const BalconyArrival: React.FC<{ frame: number }> = ({ frame }) => {
       <path d="M212 1528 L206 1637 M493 1523 L503 1634" stroke="#28282A" strokeWidth="20" />
       <path d="M559 1374 Q701 1332 828 1381 L828 1520 Q697 1561 559 1518Z" fill="#48433D" stroke="#252627" strokeWidth="8" />
       <path d="M571 1515 L565 1627 M816 1517 L826 1628" stroke="#28282A" strokeWidth="20" />
-      <LuxuryAlex x={580 - walk * 94} y={1139} scale=".91" pose="walk" face="happy" />
-      <JamieCel x={500 + walk * 153} y={1139} scale=".88" waving={walk < 0.1} />
+      <LuxuryAlex x={580 - walk * 94} y={1139} scale=".91" pose="walk" face="happy" frame={frame} />
+      <JamieCel x={500 + walk * 153} y={1139} scale=".88" waving={walk < 0.1} frame={frame} />
       <path d="M454 1664 L599 1652" stroke="#D8C9AC" strokeWidth="7" opacity=".4" />
     </svg>
   );
@@ -698,7 +738,7 @@ const BalconyClose: React.FC<{ frame: number }> = ({ frame }) => (
     </g>
     <Guest x={72} y={581} scale={.72} color="#98634E" hair="#201C25" />
     <Guest x={301} y={566} scale={.67} color="#38596B" hair="#402D28" />
-    <JamieCel x={684} y={976} scale={.62} sit />
+    <JamieCel x={684} y={976} scale={.62} sit frame={frame} />
     <path d="M132 889 Q312 832 497 884 L497 1054 Q305 1103 132 1050Z" fill="#28364A" />
     <path d="M523 849 Q713 804 907 864 L907 1038 Q711 1092 523 1034Z" fill="#25364C" />
     <path d="M125 1245 Q347 1190 538 1252 L538 1503 Q336 1557 125 1501Z" fill="#15191F" stroke="#0C1017" strokeWidth="14" />
@@ -749,8 +789,8 @@ const BalconyFinal: React.FC<{ frame: number }> = ({ frame }) => {
         <path d="M263 1355 L255 1534 M443 1352 L451 1534" stroke="#28282A" strokeWidth="20" />
         <path d="M501 1206 Q610 1169 719 1208 L719 1357 Q608 1392 501 1352Z" fill="#48433D" stroke="#252627" strokeWidth="8" />
         <path d="M516 1354 L508 1535 M700 1351 L710 1534" stroke="#28282A" strokeWidth="20" />
-        <LuxuryAlex x={278} y={1001} scale={1.12} pose="sit" face="relaxed" watch />
-        <JamieCel x={505} y={1003} scale={1.12} sit />
+        <LuxuryAlex x={278} y={1001} scale={1.12} pose="sit" face="relaxed" watch frame={frame} />
+        <JamieCel x={505} y={1003} scale={1.12} sit frame={frame} />
         <path d="M226 1396 L791 1357 L951 1432 L363 1481Z" fill="#674A35" stroke="#382D25" strokeWidth="9" />
         <path d="M373 1467 L358 1652 M824 1442 L846 1609" stroke="#392E25" strokeWidth="20" />
         <path d="M503 1358 L552 1296 L737 1284 L789 1351Z" fill="#A8794E" stroke="#614932" strokeWidth="7" />

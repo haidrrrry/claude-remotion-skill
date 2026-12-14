@@ -8,7 +8,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { Alex, Jamie, SleepingAlex } from "./Characters";
+import { Alex, Jamie } from "./Characters";
 import { birthdayTheme as t } from "./theme";
 
 const WIDTH = 1080;
@@ -118,8 +118,16 @@ const BedroomBase: React.FC<{ frame: number; wide?: boolean }> = ({ frame, wide 
         <path d="M585 1033 L1030 1004" stroke="#D6A676" strokeWidth="8" opacity=".65" />
 
         <rect x="614" y="814" width="239" height="164" rx="12" fill="#25252A" stroke="#51453B" strokeWidth="12" />
-        <rect x="628" y="828" width="211" height="135" rx="5" fill="#92A5A5" />
-        <path d="M655 924 Q688 864 721 911 T805 867" fill="none" stroke="#E8D6B2" strokeWidth="6" opacity=".65" />
+        <rect x="628" y="828" width="211" height="135" rx="5" fill="#172B31" />
+        <rect x="640" y="842" width="87" height="99" rx="6" fill="#22383D" />
+        <path d="M651 853 V865 M646 860 L651 865 L656 860" fill="none" stroke="#D8F3DE" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M648 923 H718 M648 901 H718 M648 879 H718 M648 857 H718" stroke="#9AA9A4" strokeWidth="2" opacity=".34" />
+        <path d="M657 921 V902 M674 921 V891 M691 921 V874 M708 921 V855" stroke="#57BA83" strokeWidth="10" strokeLinecap="round" />
+        <rect x="737" y="842" width="90" height="99" rx="6" fill="#22383D" />
+        <circle cx="812" cy="854" r="10" fill="#E8AA37" stroke="#FFE39A" strokeWidth="3" />
+        <path d="M812 848 V860 M808 854 H816" stroke="#FFF0B1" strokeWidth="2" strokeLinecap="round" />
+        <path d="M745 923 H819 M745 901 H819 M745 879 H819 M745 857 H819" stroke="#9AA9A4" strokeWidth="2" opacity=".34" />
+        <path d="M750 914 L765 903 L781 897 L797 876 L812 858" fill="none" stroke="#F2BD48" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M711 978 L773 978 L760 1017 L724 1017Z" fill="#383638" />
         <path d="M691 1019 H796" stroke="#3B3430" strokeWidth="9" strokeLinecap="round" />
 
@@ -173,25 +181,123 @@ const BedroomBase: React.FC<{ frame: number; wide?: boolean }> = ({ frame, wide 
   );
 };
 
-const RoomWide: React.FC<{ frame: number }> = ({ frame }) => {
-  const awake = progress(frame, 43, 82);
-  const camera = interpolate(frame, [0, 90], [1, 1.055], {
-    easing: t.ease.inOut,
-    ...clamp,
-  });
+const BirdsEyeBedroom: React.FC<{ frame: number }> = ({ frame }) => {
+  const awake = progress(frame, 42, 70);
+  const sunrise = progress(frame, 0, 78);
   return (
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
-      <g transform={`translate(-28 -35) scale(${camera})`}>
-        <BedroomBase frame={frame} wide />
-        <SleepingAlex x={258} y={1326 - awake * 38} scale={1.17} awake={awake} />
-        <g opacity={Math.max(0, 1 - awake * 0.8)} transform={`translate(284 1267) scale(${awake})`}>
-          <path d="M0 0 H84 M0 0 L28 -24 M0 0 L29 24" fill="none" stroke="#E2AC52" strokeWidth="8" strokeLinecap="round" />
-        </g>
-        <path d="M55 0 H480 L480 190 L55 190Z" fill="url(#sun-glow)" opacity=".18" />
+      <RoomDefs />
+      <rect width={WIDTH} height={HEIGHT} fill="#C5A27A" />
+      <path d="M0 0 H1080 V1920 H0Z" fill="url(#room-floor)" />
+      <path d="M0 245 L1080 190 M0 510 L1080 453 M0 793 L1080 735 M0 1080 L1080 1023 M0 1370 L1080 1314 M0 1654 L1080 1595" stroke="#66462F" strokeWidth="6" opacity=".34" />
+      <path d="M173 0 L202 1920 M492 0 L520 1920 M811 0 L842 1920" stroke="#D6A879" strokeWidth="4" opacity=".25" />
+      <path d="M0 0 H1080 V198 H0Z" fill="#E5D4B7" />
+      <path d="M0 190 H1080" stroke="#BBA889" strokeWidth="9" opacity=".55" />
+      <g>
+        <rect x="95" y="46" width="440" height="126" rx="8" fill="#6C4C38" />
+        <rect x="111" y="61" width="408" height="95" fill="#A8C7C4" />
+        <path d="M312 61 V156 M111 109 H519" stroke="#F0E4CC" strokeWidth="10" />
+        <path d="M110 160 L605 378 L105 520Z" fill="url(#window-light)" opacity=".85" />
       </g>
+      <g>
+        <path d="M719 223 L1003 239 L989 631 L704 613Z" fill="#805739" stroke="#62442D" strokeWidth="10" />
+        <path d="M743 254 L979 267 L968 589 L731 576Z" fill="url(#wood)" stroke="#D2A271" strokeWidth="7" />
+        <rect x="758" y="279" width="201" height="140" rx="10" fill="#25252A" stroke="#51453B" strokeWidth="8" />
+        <rect x="772" y="293" width="173" height="112" rx="5" fill="#172B31" />
+        <path d="M788 308 V324 M782 318 L788 324 L794 318" fill="none" stroke="#D8F3DE" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="918" cy="307" r="11" fill="#E8AA37" stroke="#FFE39A" strokeWidth="3" />
+        <path d="M918 301 V313 M914 307 H922" stroke="#FFF0B1" strokeWidth="2" strokeLinecap="round" />
+        <path d="M788 385 H927 M788 365 H927 M788 345 H927 M788 325 H927" stroke="#839395" strokeWidth="3" opacity=".38" />
+        <path d="M799 380 V364 M823 380 V350 M847 380 V338 M871 380 V327 M895 380 V313" stroke="#56B984" strokeWidth="11" strokeLinecap="round" />
+        <path d="M792 372 L824 358 L850 351 L878 329 L911 314" fill="none" stroke="#F4C14B" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M841 430 L883 430 L873 458 L850 458Z" fill="#383638" />
+        <path d="M825 462 H900" stroke="#3B3430" strokeWidth="7" strokeLinecap="round" />
+        <rect x="901" y="463" width="56" height="69" rx="9" fill="#17181D" stroke="#38383B" strokeWidth="4" />
+        <circle cx="929" cy="493" r="13" fill="#F4BC43" />
+        <path d="M919 499 L928 487 L934 494 L941 482" fill="none" stroke="#FFF2C0" strokeWidth="3" />
+        <g transform="translate(735 470)">
+          <path d="M9 35 Q56 24 105 35 L100 74 Q55 83 13 74Z" fill="#EFCCA0" stroke="#6D4730" strokeWidth="4" />
+          <path d="M11 54 Q56 63 103 54 L100 85 Q55 94 13 85Z" fill="#FFF2D6" stroke="#6D4730" strokeWidth="4" />
+          <path d="M55 24 V4 M77 25 V7" stroke="#C94034" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="55" cy="5" r="4" fill="#FFE89B" />
+          <circle cx="77" cy="7" r="4" fill="#FFE89B" />
+        </g>
+      </g>
+      <g>
+        <rect x="103" y="524" width="620" height="1210" rx="27" fill="#674833" stroke="#463326" strokeWidth="12" />
+        <rect x="126" y="546" width="574" height="1166" rx="20" fill="#EFE4D1" />
+        <rect x="153" y="590" width="258" height="155" rx="28" fill="#F8F3E9" stroke="#C4B39A" strokeWidth="7" />
+        <path d="M167 702 Q258 653 397 698" fill="none" stroke="#C4B39A" strokeWidth="5" opacity=".55" />
+        <rect x="122" y="778" width="582" height="898" rx="22" fill="#D8C6AE" />
+        <path d="M138 819 Q405 748 690 815 L690 1607 L138 1607Z" fill="#E8DCC8" stroke="#B3A28B" strokeWidth="5" />
+        <path d="M153 849 Q407 793 675 842" fill="none" stroke="#C7B79E" strokeWidth="5" opacity=".56" />
+        <path d="M134 1665 L153 1774 L209 1774 L220 1665 M602 1665 L614 1774 L670 1774 L685 1665" fill="#6E4A31" />
+      </g>
+      <g transform={`translate(0 ${-awake * 20})`}>
+        <path d="M364 778 Q410 750 460 779 L495 905 Q414 936 330 906Z" fill="#E65C3E" stroke="#242128" strokeWidth="8" strokeLinejoin="round" />
+        <path d={`M365 807 Q310 815 270 ${898 - awake * 170} M460 808 Q518 815 562 ${894 - awake * 170}`} fill="none" stroke="#242128" strokeWidth="8" strokeLinecap="round" />
+        <path d={`M270 ${898 - awake * 170} L284 ${906 - awake * 170} M562 ${894 - awake * 170} L548 ${903 - awake * 170}`} stroke="#FFFDF8" strokeWidth="13" strokeLinecap="round" />
+        <path d="M346 900 L341 1000 M477 900 L484 1000" stroke="#242128" strokeWidth="11" strokeLinecap="round" />
+        <g transform={`translate(0 ${Math.sin(frame / 10) * 2})`}>
+          <circle cx="413" cy="757" r="76" fill="#FFFDF8" stroke="#242128" strokeWidth="11" />
+          <path d="M339 756 Q337 702 371 682 L389 664 L393 682 L418 669 L415 686 Q452 676 480 704 L479 745 L463 731 L448 710 L430 728 L416 707 L390 730 L369 711 L347 757Z" fill="#111116" stroke="#242128" strokeWidth="7" strokeLinejoin="round" />
+          {awake < 0.5 ? (
+            <path d="M382 766 Q391 773 400 766 M427 766 Q436 773 445 766" fill="none" stroke="#242128" strokeWidth="6" strokeLinecap="round" />
+          ) : (
+            <g opacity={awake}>
+              <ellipse cx="390" cy="763" rx="7" ry="10" fill="#111116" />
+              <ellipse cx="436" cy="763" rx="7" ry="10" fill="#111116" />
+              <path d="M393 793 Q413 809 435 792" fill="none" stroke="#242128" strokeWidth="6" strokeLinecap="round" />
+              <path d="M372 728 Q390 715 405 727 M421 727 Q438 714 455 728" fill="none" stroke="#242128" strokeWidth="5" strokeLinecap="round" />
+            </g>
+          )}
+        </g>
+      </g>
+      <path d="M54 0 H540 L610 194 L0 429Z" fill="url(#sun-glow)" opacity={sunrise * .47} />
+      <rect width={WIDTH} height={HEIGHT} fill="#F5C45A" opacity={sunrise * .045} />
     </svg>
   );
 };
+
+const WalkToComputer: React.FC<{ frame: number }> = ({ frame }) => {
+  const walk = progress(frame, 0, 72);
+  const look = progress(frame, 38, 70);
+  return (
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
+      <RoomDefs />
+      <BedroomBase frame={299} />
+      <Alex
+        x={215 + walk * 205}
+        y={1206}
+        scale={1.48}
+        face={frame > 61 ? "excited" : "curious"}
+        look={look}
+        turn={look * .25}
+        frame={frame}
+        walking={walk < .98}
+      />
+    </svg>
+  );
+};
+
+const DashboardCloseup: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg viewBox="480 680 500 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <RoomDefs />
+    <BedroomBase frame={299} />
+    <circle cx="741" cy="896" r="190" fill="#F8C956" opacity=".19" filter="url(#warm-bloom)" />
+    <Alex x={405} y={1215} scale={1.45} face={frame > 190 ? "excited" : "surprised"} look={.3} frame={frame} />
+  </svg>
+);
+
+const ComputerHero: React.FC<{ frame: number }> = ({ frame }) => (
+  <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
+    <RoomDefs />
+    <BedroomBase frame={299} />
+    <ellipse cx="682" cy="1604" rx="170" ry="25" fill="#30231B" opacity=".24" filter="url(#soft-shadow)" />
+    <Alex x={420} y={1206} scale={1.48} face="excited" look={0.55} frame={0} />
+    <path d="M585 1340 L600 1322 M589 1357 L611 1349 M759 1345 L773 1350" stroke="#F5D477" strokeWidth="8" strokeLinecap="round" opacity=".82" />
+  </svg>
+);
 
 const PhoneCloseup: React.FC<{ frame: number }> = ({ frame }) => {
   const { fps } = useVideoConfig();
@@ -290,15 +396,14 @@ const ReactionCloseup: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-const RoomHero: React.FC<{ action?: number; exit?: number }> = ({ action = 0, exit = 0 }) => {
-  const frame = 299;
+const RoomHero: React.FC<{ frame: number; action?: number; exit?: number }> = ({ frame, action = 0, exit = 0 }) => {
   const phoneGlow = .3 + Math.sin(frame / 8) * .06;
   return (
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
       <g transform={`translate(${-exit * 470} 0)`}>
-        <BedroomBase frame={frame} />
+        <BedroomBase frame={299} />
         <ellipse cx="462" cy="1614" rx="185" ry="27" fill="#30231B" opacity=".24" filter="url(#soft-shadow)" />
-        <Alex x={215} y={1206} scale={1.48} face="excited" phone look={action} turn={action * .12} />
+        <Alex x={215} y={1206} scale={1.48} face="excited" phone look={action} turn={action * .12} frame={frame} />
         <circle cx="470" cy="1410" r="66" fill="#F9C456" opacity={phoneGlow * .55} filter="url(#warm-bloom)" />
         <path d="M470 1346 L470 1365 M470 1455 L470 1474 M406 1410 L425 1410 M515 1410 L534 1410" stroke="#FFE48C" strokeWidth="7" strokeLinecap="round" opacity=".84" />
       </g>
@@ -307,24 +412,24 @@ const RoomHero: React.FC<{ action?: number; exit?: number }> = ({ action = 0, ex
 };
 
 const RoomToMansion: React.FC<{ frame: number }> = ({ frame }) => {
-  const walk = progress(frame, 51, 88);
-  const action = progress(frame, 16, 43);
+  const walk = progress(frame, 31, 78);
+  const action = progress(frame, 4, 28);
   return (
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
       <RoomDefs />
       <BedroomBase frame={299} />
+      <ellipse cx="682" cy="1604" rx="170" ry="25" fill="#30231B" opacity=".24" filter="url(#soft-shadow)" />
       <Alex
-        x={215 + walk * 265}
+        x={420 + walk * 150}
         y={1206}
         scale={1.48}
         face="excited"
-        phone
-        look={action}
-        turn={action * .64 + walk * .28}
+        look={0.55 - action * .25}
+        turn={action * .15 + walk * .35}
+        frame={frame}
+        walking={walk > 0.1 && walk < .98}
       />
-      <g opacity={1 - walk}>
-        <circle cx="470" cy="1410" r="66" fill="#F9C456" opacity=".2" filter="url(#warm-bloom)" />
-      </g>
+      <path d="M585 1340 L600 1322 M589 1357 L611 1349 M759 1345 L773 1350" stroke="#F5D477" strokeWidth="8" strokeLinecap="round" opacity=".82" />
       <rect width={WIDTH} height={HEIGHT} fill="#F5C45A" opacity={progress(frame, 80, 89) * .13} />
     </svg>
   );
@@ -390,7 +495,7 @@ const MansionReveal: React.FC<{ frame: number }> = ({ frame }) => {
       <path d="M0 1240 Q220 1150 400 1230 V1548 H0Z" fill="#5C764D" />
       <MansionFountain x={782} y={1157} scale={0.78} />
       <g opacity={entrance} transform={`translate(${25 * (1 - entrance)} ${bob})`}>
-        <Alex x={268} y={1235} scale={1.18} face="surprised" look={look} />
+        <Alex x={268} y={1235} scale={1.18} face="surprised" look={look} frame={frame} />
       </g>
       <path d="M0 1460 Q330 1362 565 1444 L1080 1359" fill="none" stroke="#F2D18F" strokeWidth="9" opacity=".54" />
     </svg>
@@ -434,7 +539,7 @@ const KeyCloseup: React.FC<{ frame: number }> = ({ frame }) => {
         <path d="M590 522 L583 481 M685 522 L711 483 M602 621 L559 646" stroke="#FFF1BD" strokeWidth="10" strokeLinecap="round" opacity={glint} />
       </g>
       <g transform="translate(36 1180) scale(.65)">
-        <Alex x={0} y={0} scale={1.03} face="happy" />
+        <Alex x={0} y={0} scale={1.03} face="happy" frame={frame} />
       </g>
       <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="#E9A733" opacity=".09" />
     </svg>
@@ -476,7 +581,7 @@ const CarFinal: React.FC<{ frame: number }> = ({ frame }) => {
         <MansionFountain x={817} y={1088} scale={0.55} />
         <LuxuryCar />
         <ellipse cx="718" cy="1590" rx="395" ry="45" fill="#2A281F" opacity=".25" />
-        <Alex x={32} y={1192} scale={1.38} face="excited" keys />
+        <Alex x={32} y={1192} scale={1.38} face="excited" keys frame={frame} />
         <path d="M246 1478 L267 1475 M244 1497 L270 1493" stroke="#F5D477" strokeWidth="8" strokeLinecap="round" opacity=".9" />
       </g>
       <path d="M0 0 H1080 V1920 H0Z" fill="#E7AD52" opacity=".04" />
@@ -486,25 +591,25 @@ const CarFinal: React.FC<{ frame: number }> = ({ frame }) => {
 
 const Clip1: React.FC = () => {
   const frame = useCurrentFrame();
-  const wideExit = interpolate(frame, [83, 90], [1, 0], { easing: t.ease.inOut, ...clamp });
-  const phoneIn = progress(frame, 88, 98);
-  const phoneExit = interpolate(frame, [173, 180], [1, 0], { easing: t.ease.inOut, ...clamp });
-  const reactionIn = progress(frame, 178, 188);
-  const reactionExit = interpolate(frame, [233, 240], [1, 0], { easing: t.ease.inOut, ...clamp });
-  const heroIn = progress(frame, 238, 251);
+  const overheadExit = interpolate(frame, [64, 76], [1, 0], { easing: t.ease.inOut, ...clamp });
+  const walkIn = progress(frame, 68, 79);
+  const walkExit = interpolate(frame, [149, 159], [1, 0], { easing: t.ease.inOut, ...clamp });
+  const dashboardIn = progress(frame, 152, 163);
+  const dashboardExit = interpolate(frame, [210, 220], [1, 0], { easing: t.ease.inOut, ...clamp });
+  const heroIn = progress(frame, 214, 227);
   return (
     <AbsoluteFill style={{ backgroundColor: "#2A211D" }}>
-      <AbsoluteFill style={{ opacity: wideExit }}>
-        <RoomWide frame={frame} />
+      <AbsoluteFill style={{ opacity: overheadExit }}>
+        <BirdsEyeBedroom frame={frame} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ opacity: phoneIn * phoneExit }}>
-        <PhoneCloseup frame={frame} />
+      <AbsoluteFill style={{ opacity: walkIn * walkExit }}>
+        <WalkToComputer frame={Math.max(0, frame - 68)} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ opacity: reactionIn * reactionExit }}>
-        <ReactionCloseup frame={frame} />
+      <AbsoluteFill style={{ opacity: dashboardIn * dashboardExit }}>
+        <DashboardCloseup frame={frame - 152} />
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: heroIn }}>
-        <RoomHero />
+        <ComputerHero frame={frame} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -513,7 +618,7 @@ const Clip1: React.FC = () => {
 const Clip2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const startImageOpacity = interpolate(frame, [0, 12], [1, 0], { easing: t.ease.inOut, ...clamp });
+  const startImageOpacity = interpolate(frame, [0, 5], [1, 0], { easing: t.ease.inOut, ...clamp });
   const roomExit = interpolate(frame, [83, 90], [1, 0], { easing: t.ease.inOut, ...clamp });
   const revealIn = progress(frame, 88, 99);
   const revealOut = interpolate(frame, [173, 181], [1, 0], { easing: t.ease.inOut, ...clamp });

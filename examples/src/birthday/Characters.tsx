@@ -12,6 +12,8 @@ export const Alex: React.FC<{
   keys?: boolean;
   look?: number;
   turn?: number;
+  frame?: number;
+  walking?: boolean;
 }> = ({
   x,
   y,
@@ -21,20 +23,28 @@ export const Alex: React.FC<{
   keys = false,
   look = 0,
   turn = 0,
+  frame = 0,
+  walking = false,
 }) => {
   const eyeX = face === "curious" ? 111 : 100;
+  const stride = walking ? Math.sin((frame * Math.PI) / 12) : 0;
+  const bounce = walking ? Math.max(0, Math.sin((frame * Math.PI) / 6)) * 4 : Math.sin(frame / 18) * 1.5;
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <ellipse cx="104" cy="391" rx="60" ry="10" fill="#32251F" opacity=".22" />
-      <g transform={`translate(${turn * 42} 0) rotate(${turn * 9} 100 200)`}>
+      <g transform={`translate(${turn * 42} ${-bounce}) rotate(${turn * 9} 100 200)`}>
         <path
           d="M75 132 L70 241 L95 241 L102 190 L109 241 L135 241 L129 132Z"
           fill={t.room.trousers}
         />
-        <path d="M81 235 L76 317" fill="none" stroke={t.room.ink} strokeWidth="9" strokeLinecap="round" />
-        <path d="M124 235 L132 317" fill="none" stroke={t.room.ink} strokeWidth="9" strokeLinecap="round" />
-        <path d="M76 317 L63 324 L88 326" fill="#29252A" stroke={t.room.ink} strokeWidth="5" strokeLinejoin="round" />
-        <path d="M132 317 L146 324 L121 326" fill="#29252A" stroke={t.room.ink} strokeWidth="5" strokeLinejoin="round" />
+        <g transform={`rotate(${stride * 12} 81 235)`}>
+          <path d="M81 235 L76 317" fill="none" stroke={t.room.ink} strokeWidth="9" strokeLinecap="round" />
+          <path d="M76 317 L63 324 L88 326" fill="#29252A" stroke={t.room.ink} strokeWidth="5" strokeLinejoin="round" />
+        </g>
+        <g transform={`rotate(${-stride * 12} 124 235)`}>
+          <path d="M124 235 L132 317" fill="none" stroke={t.room.ink} strokeWidth="9" strokeLinecap="round" />
+          <path d="M132 317 L146 324 L121 326" fill="#29252A" stroke={t.room.ink} strokeWidth="5" strokeLinejoin="round" />
+        </g>
 
         <path
           d="M75 125 Q100 112 127 125 L141 215 Q101 229 60 214Z"
@@ -46,26 +56,30 @@ export const Alex: React.FC<{
         <path d="M81 132 Q100 157 121 132" fill="none" stroke={t.room.ink} strokeWidth="6" strokeLinecap="round" />
         <path d="M99 143 L99 212 M108 143 L108 212" stroke="#B83F31" strokeWidth="4" />
 
-        <path d="M72 141 Q56 151 52 178 L43 219" fill="none" stroke={t.room.ink} strokeWidth="8" strokeLinecap="round" />
-        <path
-          d={phone ? "M129 141 Q143 130 153 120 L160 113" : "M129 141 Q146 150 151 178 L157 207"}
-          fill="none"
-          stroke={t.room.ink}
-          strokeWidth="8"
-          strokeLinecap="round"
-        />
-        <path d="M43 219 L52 224" stroke="#FFFDF8" strokeWidth="12" strokeLinecap="round" />
-        {phone ? (
-          <>
-            <path d="M150 115 L160 115" stroke="#FFFDF8" strokeWidth="12" strokeLinecap="round" />
-            <g transform="translate(153 106) rotate(-12)">
-              <rect x="0" y="0" width="36" height="62" rx="6" fill="#1C2027" stroke="#111116" strokeWidth="3" />
-              <rect x="4" y="7" width="28" height="48" rx="3" fill="#F7B935" />
-              <circle cx="18" cy="31" r="10" fill="#FFE18A" />
-              <path d="M11 33 L16 27 L20 31 L26 23" fill="none" stroke="#FFF7D8" strokeWidth="2" />
-            </g>
-          </>
-        ) : null}
+        <g transform={`rotate(${-stride * 9} 72 141)`}>
+          <path d="M72 141 Q56 151 52 178 L43 219" fill="none" stroke={t.room.ink} strokeWidth="8" strokeLinecap="round" />
+          <path d="M43 219 L52 224" stroke="#FFFDF8" strokeWidth="12" strokeLinecap="round" />
+        </g>
+        <g transform={`rotate(${stride * 9} 129 141)`}>
+          <path
+            d={phone ? "M129 141 Q143 130 153 120 L160 113" : "M129 141 Q146 150 151 178 L157 207"}
+            fill="none"
+            stroke={t.room.ink}
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          {phone ? (
+            <>
+              <path d="M150 115 L160 115" stroke="#FFFDF8" strokeWidth="12" strokeLinecap="round" />
+              <g transform="translate(153 106) rotate(-12)">
+                <rect x="0" y="0" width="36" height="62" rx="6" fill="#1C2027" stroke="#111116" strokeWidth="3" />
+                <rect x="4" y="7" width="28" height="48" rx="3" fill="#F7B935" />
+                <circle cx="18" cy="31" r="10" fill="#FFE18A" />
+                <path d="M11 33 L16 27 L20 31 L26 23" fill="none" stroke="#FFF7D8" strokeWidth="2" />
+              </g>
+            </>
+          ) : null}
+        </g>
         {keys ? (
           <g transform="translate(149 204) rotate(15)">
             <circle cx="7" cy="3" r="8" fill="none" stroke="#E8C26F" strokeWidth="5" />
@@ -112,13 +126,14 @@ export const Alex: React.FC<{
   );
 };
 
-export const SleepingAlex: React.FC<{ x: number; y: number; scale?: number; awake: number }> = ({
+export const SleepingAlex: React.FC<{ x: number; y: number; scale?: number; awake: number; frame?: number }> = ({
   x,
   y,
   scale = 1,
   awake,
+  frame = 0,
 }) => (
-  <g transform={`translate(${x} ${y}) scale(${scale})`}>
+  <g transform={`translate(${x} ${y + Math.sin(frame / 12) * 2}) scale(${scale})`}>
     <ellipse cx="238" cy="132" rx="195" ry="25" fill="#37271F" opacity=".2" />
     <path d="M65 89 Q142 62 248 87 L310 141 L131 169 L54 135Z" fill={t.room.hoodie} stroke={t.room.ink} strokeWidth="7" />
     <path d="M175 146 L278 156 L318 172 M158 152 L257 173 L294 193" fill="none" stroke={t.room.ink} strokeWidth="8" strokeLinecap="round" />
