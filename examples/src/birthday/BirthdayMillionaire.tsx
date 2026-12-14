@@ -448,20 +448,28 @@ const MansionBackground: React.FC<{ frame: number; tilt?: boolean }> = ({ frame,
       <path d="M0 941 Q250 815 513 933 Q803 793 1080 907 V1427 L0 1500Z" fill="#82906C" />
       <path d="M0 1160 Q273 1074 541 1142 Q847 1063 1080 1134 V1920 H0Z" fill="#697955" />
       <g transform={`translate(0 ${moveY})`}>
-        <path d="M-40 1148 L86 711 L918 675 L1115 1088 L1110 1430 L-40 1485Z" fill="url(#mansion-stone)" stroke="#9D927F" strokeWidth="9" />
-        <path d="M-40 1148 L86 711 L918 675 L1115 1088 L1110 1430 L-40 1485Z" fill="url(#stone-grain)" opacity=".55" />
-        <path d="M82 720 L495 400 L990 696 L918 775 L495 527 L126 813Z" fill="#D7C8AD" stroke="#AFA18C" strokeWidth="10" />
-        <path d="M110 712 L503 425 L969 701" fill="none" stroke="#F8EBD1" strokeWidth="22" opacity=".78" />
-        <path d="M530 696 L917 697 L1080 1034 L537 1042Z" fill="#E7D7BB" stroke="#AA9B84" strokeWidth="9" />
-        <path d="M129 811 L487 535 L487 1134 L34 1194Z" fill="#465660" stroke="#9B8C78" strokeWidth="15" />
-        <path d="M160 830 L461 590 L461 1097 L65 1148Z" fill="#8FAFAD" />
-        <path d="M297 719 L306 1117 M86 972 L464 917" stroke="#F3E4C8" strokeWidth="18" />
-        <path d="M566 744 L895 746 L1003 1017 L568 1017Z" fill="#34434A" stroke="#A6967F" strokeWidth="16" />
-        <path d="M590 767 L866 769 L950 989 L592 989Z" fill="#9DC0BE" />
-        <path d="M730 754 L735 1001 M580 875 L911 878" stroke="#EDE0C7" strokeWidth="15" />
-        <path d="M499 542 L499 1128 M921 725 L921 1045" stroke="#F8EBD1" strokeWidth="16" />
-        <path d="M-12 1181 L1088 1101 L1090 1191 L-12 1270Z" fill="#C2B398" />
-        <path d="M-12 1181 L1088 1101 L1090 1191 L-12 1270Z" fill="url(#stone-grain)" opacity=".66" />
+        <path d="M34 783 H1002 L1056 828 V1286 H34Z" fill="url(#mansion-stone)" stroke="#9D927F" strokeWidth="9" />
+        <path d="M34 783 H1002 L1056 828 H34Z" fill="url(#stone-grain)" opacity=".42" />
+        <path d="M1002 783 L1056 828 V1286 L1002 1248Z" fill="#B7A98F" stroke="#9D927F" strokeWidth="7" />
+        <path d="M18 751 H1002 L1056 798 H18Z" fill="#E4D7BF" stroke="#AFA18C" strokeWidth="9" />
+        <path d="M164 478 H814 L866 520 V816 H164Z" fill="url(#mansion-stone)" stroke="#9D927F" strokeWidth="9" />
+        <path d="M164 478 H814 L866 520 H164Z" fill="url(#stone-grain)" opacity=".42" />
+        <path d="M146 447 H814 L866 491 H146Z" fill="#EFE3CD" stroke="#AFA18C" strokeWidth="9" />
+
+        <rect x="205" y="541" width="270" height="197" fill="#34434A" stroke="#A6967F" strokeWidth="13" />
+        <rect x="222" y="558" width="236" height="163" fill="#89A8A8" />
+        <rect x="510" y="541" width="300" height="197" fill="#34434A" stroke="#A6967F" strokeWidth="13" />
+        <rect x="527" y="558" width="266" height="163" fill="#91B0AF" />
+        <path d="M338 558 V721 M660 558 V721" stroke="#EDE0C7" strokeWidth="12" />
+        <path d="M222 652 H458 M527 652 H793" stroke="#EDE0C7" strokeWidth="10" />
+
+        <rect x="276" y="843" width="510" height="299" fill="#34434A" stroke="#A6967F" strokeWidth="15" />
+        <rect x="293" y="860" width="476" height="265" fill="#87A7A8" />
+        <path d="M452 851 V1134 M625 851 V1134 M293 995 H769" stroke="#EDE0C7" strokeWidth="13" />
+        <path d="M70 820 H235 V1160 H70Z" fill="#D9CBAF" stroke="#AFA18C" strokeWidth="8" />
+        <path d="M827 836 H978 V1165 H827Z" fill="#D5C7AB" stroke="#AFA18C" strokeWidth="8" />
+        <path d="M34 1185 H1002 V1270 H34Z" fill="#C2B398" />
+        <path d="M34 1185 H1002 V1270 H34Z" fill="url(#stone-grain)" opacity=".55" />
       </g>
       <path d="M0 1320 Q270 1232 554 1320 Q852 1223 1080 1270 V1920 H0Z" fill="#C2B387" />
       <path d="M0 1405 L1080 1332 M0 1566 L1080 1502 M0 1774 L1080 1706" stroke="#8E8267" strokeWidth="7" opacity=".54" />
@@ -516,73 +524,86 @@ const MansionFountain: React.FC<{ x: number; y: number; scale: number }> = ({ x,
   </g>
 );
 
-const KeyCloseup: React.FC<{ frame: number }> = ({ frame }) => {
-  const rise = progress(frame, 187, 223);
-  const glint = .5 + Math.sin(frame / 4) * .3;
+const FrontSupercar: React.FC<{
+  x: number;
+  y: number;
+  scale: number;
+  paint: string;
+  accent: string;
+}> = ({ x, y, scale, paint, accent }) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    <ellipse cx="260" cy="393" rx="246" ry="28" fill="#080B10" opacity=".5" />
+    <path d="M58 242 Q63 191 103 162 L154 118 Q188 80 260 77 Q332 80 366 118 L417 162 Q457 191 462 242 L484 310 Q477 359 433 372 H87 Q43 359 36 310Z" fill="#11161C" stroke="#080A0E" strokeWidth="12" />
+    <path d="M44 255 Q27 271 34 333 L84 345 L112 277Z M476 255 Q493 271 486 333 L436 345 L408 277Z" fill="#090C10" stroke="#05070A" strokeWidth="9" />
+    <path d="M155 150 L190 103 Q260 84 330 103 L365 150 L350 201 H170Z" fill="#54717D" stroke="#202832" strokeWidth="11" />
+    <path d="M260 91 V197 M169 155 H351" stroke="#27343D" strokeWidth="8" />
+    <path d="M89 224 L147 203 L178 221 L144 240 L82 245Z M431 224 L373 203 L342 221 L376 240 L438 245Z" fill="#F4E8C7" stroke={accent} strokeWidth="7" strokeLinejoin="round" />
+    <path d="M77 259 Q154 236 210 241 L260 253 L310 241 Q366 236 443 259 L425 316 Q357 336 260 335 Q163 336 95 316Z" fill={paint} stroke="#080A0E" strokeWidth="9" />
+    <path d="M203 253 L317 253 L343 314 Q301 326 260 326 Q219 326 177 314Z" fill="#171C22" stroke="#080A0E" strokeWidth="8" />
+    <path d="M219 267 H301 M207 282 H313 M198 297 H322" stroke="#66727A" strokeWidth="6" strokeLinecap="round" />
+    <path d="M98 272 L148 255 L169 266 L149 291 L96 300Z M422 272 L372 255 L351 266 L371 291 L424 300Z" fill="#10151B" stroke="#07090D" strokeWidth="7" />
+    <path d="M115 318 Q140 302 169 311 L163 345 H109Z M405 318 Q380 302 351 311 L357 345 H411Z" fill={accent} opacity=".95" />
+    <path d="M131 355 H389" stroke="#080A0E" strokeWidth="12" strokeLinecap="round" />
+    <path d="M184 227 Q260 213 336 227 M170 180 Q260 193 350 180" fill="none" stroke="#FFFFFF" strokeWidth="6" opacity=".28" />
+    <path d="M125 182 L153 169 M395 182 L367 169" stroke="#11161C" strokeWidth="14" strokeLinecap="round" />
+  </g>
+);
+
+export const GarageReveal: React.FC<{ frame: number; character: React.ReactNode }> = ({
+  frame,
+  character,
+}) => {
+  const awe = progress(frame, 4, 42);
+  const cameraLift = interpolate(awe, [0, 1], [26, 0]);
   return (
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
-      <MansionBackground frame={0} />
-      <rect width={WIDTH} height={HEIGHT} fill="#26313A" opacity=".66" />
-      <circle cx="533" cy="1020" r="420" fill="url(#sun-glow)" opacity=".24" />
-      <g transform={`translate(70 ${690 - rise * 110})`}>
-        <path d="M0 1230 Q52 897 240 699 L414 735 Q362 981 492 1242Z" fill="#E65C3E" />
-        <path d="M181 753 Q244 797 295 848" fill="none" stroke="#242128" strokeWidth="18" strokeLinecap="round" />
-        <path d="M397 736 Q485 689 537 740 Q585 791 524 849 L445 906 L401 852 Q376 794 397 736Z" fill="#FFFDF8" stroke="#242128" strokeWidth="14" strokeLinejoin="round" />
-        <path d="M470 799 Q563 686 639 585" fill="none" stroke="#242128" strokeWidth="24" strokeLinecap="round" />
-        <ellipse cx="652" cy="570" rx="53" ry="49" fill="#E8C06E" stroke="#6D5934" strokeWidth="12" />
-        <ellipse cx="652" cy="570" rx="25" ry="24" fill="#29313A" />
-        <path d="M677 601 L811 737 L764 783 L632 653Z" fill="#D8B15D" stroke="#665335" strokeWidth="11" strokeLinejoin="round" />
-        <path d="M735 661 L704 690 M763 690 L730 722" stroke="#F5DE9C" strokeWidth="12" strokeLinecap="round" />
-        <path d="M748 633 L794 595 Q844 580 867 620 Q884 652 853 679 L805 707Z" fill="#1C2027" stroke="#D6B564" strokeWidth="11" />
-        <rect x="817" y="620" width="31" height="19" rx="8" fill="#F2D17B" />
-        <circle cx="847" cy="646" r="5" fill="#C89941" />
-        <path d="M590 522 L583 481 M685 522 L711 483 M602 621 L559 646" stroke="#FFF1BD" strokeWidth="10" strokeLinecap="round" opacity={glint} />
+      <defs>
+        <linearGradient id="garage-wall" x1="0" y1="0" x2="0.9" y2="1">
+          <stop offset="0" stopColor="#58646E" />
+          <stop offset="1" stopColor="#202A33" />
+        </linearGradient>
+        <linearGradient id="garage-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#64717A" />
+          <stop offset="1" stopColor="#252D33" />
+        </linearGradient>
+      </defs>
+      <rect width={WIDTH} height={HEIGHT} fill="#202830" />
+      <path d="M0 0 H1080 V215 H0Z" fill="#161D24" />
+      <path d="M0 215 H1080 V1080 H0Z" fill="url(#garage-wall)" />
+      <path d="M74 285 H1006 V892 H74Z" fill="#17222B" stroke="#98A3A6" strokeWidth="18" />
+      <path d="M101 312 H979 V866 H101Z" fill="#28404C" />
+      <path d="M101 727 L196 652 L287 694 L385 571 L478 639 L570 535 L661 617 L770 488 L979 620 V866 H101Z" fill="#1D303C" />
+      <path d="M101 770 L214 720 L311 755 L421 659 L531 716 L648 621 L769 693 L880 608 L979 672 V866 H101Z" fill="#243845" />
+      <path d="M312 312 V866 M531 312 V866 M751 312 V866 M101 590 H979" stroke="#9AA9AC" strokeWidth="12" opacity=".82" />
+      <path d="M0 234 H1080 M0 1018 H1080" stroke="#D2C7AE" strokeWidth="8" opacity=".34" />
+      <path d="M85 148 H333 M405 148 H676 M746 148 H995" stroke="#FFF0CF" strokeWidth="13" strokeLinecap="round" />
+      <path d="M0 1078 Q540 1134 1080 1078 V1920 H0Z" fill="url(#garage-floor)" />
+      <path d="M0 1260 Q540 1314 1080 1260 M0 1495 Q540 1542 1080 1495 M0 1744 Q540 1781 1080 1744" fill="none" stroke="#AAB0AE" strokeWidth="5" opacity=".27" />
+      <path d="M116 1920 L430 1104 M394 1920 L498 1110 M690 1920 L583 1110 M1006 1920 L650 1104" fill="none" stroke="#B1B8B8" strokeWidth="5" opacity=".2" />
+      <ellipse cx="450" cy="1405" rx="325" ry="167" fill="#F0D8A0" opacity={.08 + awe * .08} />
+      <ellipse cx="850" cy="1405" rx="325" ry="167" fill="#E5B778" opacity={.07 + awe * .07} />
+      <g transform={`translate(0 ${cameraLift})`}>
+        <FrontSupercar x={218} y={1170} scale={0.82} paint="#171B21" accent="#CF4639" />
+        <FrontSupercar x={638} y={1170} scale={0.82} paint="#AEB8BB" accent="#315D70" />
+        {character}
       </g>
-      <g transform="translate(36 1180) scale(.65)">
-        <Alex x={0} y={0} scale={1.03} face="happy" frame={frame} />
-      </g>
-      <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="#E9A733" opacity=".09" />
+      <path d="M0 0 H1080 V1920 H0Z" fill="#E8C991" opacity=".025" />
     </svg>
   );
 };
 
-const LuxuryCar: React.FC = () => (
-  <g transform="translate(282 1250) scale(.82)">
-    <ellipse cx="482" cy="375" rx="465" ry="61" fill="#22252A" opacity=".35" filter="url(#soft-shadow)" />
-    <path d="M69 257 Q114 193 233 163 L353 78 Q407 40 488 43 L647 80 Q711 111 763 191 L860 230 Q911 246 923 294 L911 347 Q895 380 827 385 L119 385 Q48 375 42 333 L46 286 Q49 266 69 257Z" fill="url(#car-paint)" stroke="#090A0D" strokeWidth="12" />
-    <path d="M260 166 L370 91 Q405 69 474 72 L530 81 L554 166Z" fill="#789095" stroke="#30343A" strokeWidth="10" />
-    <path d="M574 87 L638 103 Q692 129 731 187 L575 174Z" fill="#8CA5A6" stroke="#30343A" strokeWidth="10" />
-    <path d="M555 84 L568 180 M246 179 L740 197" stroke="#1B1E23" strokeWidth="12" />
-    <path d="M75 276 Q213 257 386 261 Q670 260 885 293" fill="none" stroke="#7D828B" strokeWidth="8" opacity=".57" />
-    <path d="M72 280 L163 256 L142 285 L68 304Z" fill="#FFF0B7" />
-    <path d="M822 260 L878 280 L862 300 L811 290Z" fill="#D75D50" />
-    <path d="M206 364 Q214 288 290 288 Q363 290 370 364Z" fill="#121418" stroke="#08090B" strokeWidth="10" />
-    <path d="M641 364 Q650 288 724 288 Q800 290 808 364Z" fill="#121418" stroke="#08090B" strokeWidth="10" />
-    <circle cx="289" cy="355" r="46" fill="#9DA2A3" stroke="#050608" strokeWidth="12" />
-    <circle cx="289" cy="355" r="18" fill="#30343A" />
-    <circle cx="725" cy="355" r="46" fill="#9DA2A3" stroke="#050608" strokeWidth="12" />
-    <circle cx="725" cy="355" r="18" fill="#30343A" />
-    <path d="M440 232 L577 232" stroke="#ADB3BB" strokeWidth="7" strokeLinecap="round" opacity=".52" />
-  </g>
-);
-
 const CarFinal: React.FC<{ frame: number }> = ({ frame }) => {
-  const drive = progress(frame, 248, 285);
-  const settle = 1 + Math.sin(frame / 16) * .006;
+  const reveal = progress(frame, 0, 24);
   return (
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
       <MansionBackground frame={0} />
-      <g transform={`translate(${100 - drive * 100} 0) scale(${settle} 1)`}>
-        <path d="M0 1328 Q280 1278 545 1333 Q796 1282 1080 1318 V1920 H0Z" fill="#C5B58F" />
-        <path d="M0 1507 L1080 1443 M0 1706 L1080 1642" stroke="#91856C" strokeWidth="8" opacity=".46" />
-        <path d="M149 1920 L506 1323 M371 1920 L552 1323 M0 1910 L507 1323 M1080 1880 L552 1323" stroke="#E2D6B9" strokeWidth="7" opacity=".45" />
-        <path d="M20 1335 Q40 1160 157 1086 Q208 1193 194 1360Z" fill="#61794F" />
-        <path d="M893 1353 Q899 1162 1018 1080 Q1087 1202 1074 1376Z" fill="#61794F" />
-        <MansionFountain x={817} y={1088} scale={0.55} />
-        <LuxuryCar />
-        <ellipse cx="718" cy="1590" rx="395" ry="45" fill="#2A281F" opacity=".25" />
-        <Alex x={32} y={1192} scale={1.38} face="excited" keys frame={frame} />
-        <path d="M246 1478 L267 1475 M244 1497 L270 1493" stroke="#F5D477" strokeWidth="8" strokeLinecap="round" opacity=".9" />
+      <path d="M0 1320 Q280 1265 545 1325 Q796 1264 1080 1308 V1920 H0Z" fill="#C5B58F" />
+      <path d="M0 1502 L1080 1434 M0 1713 L1080 1641" stroke="#91856C" strokeWidth="8" opacity=".46" />
+      <path d="M151 1920 L505 1318 M374 1920 L552 1315 M0 1912 L507 1317 M1080 1892 L552 1315" stroke="#E2D6B9" strokeWidth="7" opacity=".45" />
+      <MansionFountain x={817} y={1088} scale={0.55} />
+      <g transform={`translate(${interpolate(reveal, [0, 1], [70, 0])} 0)`}>
+        <FrontSupercar x={430} y={1115} scale={1.1} paint="#171B21" accent="#CF4639" />
+        <Alex x={32} y={1192} scale={1.38} face="excited" look={0.7} turn={0.8} frame={frame} />
       </g>
       <path d="M0 0 H1080 V1920 H0Z" fill="#E7AD52" opacity=".04" />
     </svg>
@@ -617,15 +638,11 @@ const Clip1: React.FC = () => {
 
 const Clip2: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const startImageOpacity = interpolate(frame, [0, 5], [1, 0], { easing: t.ease.inOut, ...clamp });
   const roomExit = interpolate(frame, [83, 90], [1, 0], { easing: t.ease.inOut, ...clamp });
   const revealIn = progress(frame, 88, 99);
-  const revealOut = interpolate(frame, [173, 181], [1, 0], { easing: t.ease.inOut, ...clamp });
-  const keysIn = progress(frame, 178, 190);
-  const keysOut = interpolate(frame, [233, 241], [1, 0], { easing: t.ease.inOut, ...clamp });
-  const carIn = progress(frame, 238, 252);
-  const entrance = spring({ frame: frame - 8, fps, config: t.spring.smooth });
+  const revealOut = interpolate(frame, [180, 194], [1, 0], { easing: t.ease.inOut, ...clamp });
+  const carIn = progress(frame, 180, 197);
   return (
     <AbsoluteFill style={{ backgroundColor: "#E8BD75" }}>
       <AbsoluteFill style={{ opacity: roomExit }}>
@@ -634,11 +651,8 @@ const Clip2: React.FC = () => {
       <AbsoluteFill style={{ opacity: revealIn * revealOut }}>
         <MansionReveal frame={frame} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ opacity: keysIn * keysOut }}>
-        <KeyCloseup frame={frame} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ opacity: carIn, transform: `scale(${interpolate(entrance, [0, 1], [.97, 1], { easing: t.ease.out, ...clamp })})` }}>
-        <CarFinal frame={frame} />
+      <AbsoluteFill style={{ opacity: carIn }}>
+        <CarFinal frame={frame - 180} />
       </AbsoluteFill>
       {frame < 13 ? (
         <AbsoluteFill style={{ opacity: startImageOpacity }}>

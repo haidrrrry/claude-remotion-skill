@@ -6,6 +6,7 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
+import { GarageReveal } from "./BirthdayMillionaire";
 import { birthdayTheme as t } from "./theme";
 
 const W = 1080;
@@ -138,8 +139,9 @@ const LuxuryAlex: React.FC<{
   face?: Face;
   watch?: boolean;
   facingLeft?: boolean;
+  look?: number;
   frame?: number;
-}> = ({ x, y, scale = 1, pose = "walk", face = "happy", watch = false, facingLeft = false, frame = 0 }) => {
+}> = ({ x, y, scale = 1, pose = "walk", face = "happy", watch = false, facingLeft = false, look = 0, frame = 0 }) => {
   const sit = pose === "sit" || pose === "drive";
   const raised = pose === "armsUp";
   const holdingGlass = pose === "glass";
@@ -231,8 +233,8 @@ const LuxuryAlex: React.FC<{
       <path d="M85 105 L84 134 L116 134 L115 105" fill="#FFFDF8" stroke="#242128" strokeWidth="5" />
       <circle cx="100" cy="68" r="51" fill="#FFFDF8" stroke="#242128" strokeWidth="8" />
       <path d="M51 67 Q48 30 77 17 L87 8 L90 20 L111 9 L107 22 Q135 17 151 39 L148 64 L138 54 L130 39 L117 53 L110 37 L90 53 L76 42 L61 65Z" fill="#111116" stroke="#242128" strokeWidth="5" strokeLinejoin="round" />
-      <ellipse cx={facingLeft ? 82 : 88} cy="73" rx="5.5" ry={face === "overwhelmed" ? 9 : 6} fill="#111116" />
-      <ellipse cx={facingLeft ? 106 : 112} cy="73" rx="5.5" ry={face === "overwhelmed" ? 9 : 6} fill="#111116" />
+      <ellipse cx={(facingLeft ? 82 : 88) + look * 12} cy="73" rx="5.5" ry={face === "overwhelmed" ? 9 : 6} fill="#111116" />
+      <ellipse cx={(facingLeft ? 106 : 112) + look * 12} cy="73" rx="5.5" ry={face === "overwhelmed" ? 9 : 6} fill="#111116" />
       <path
         d={face === "overwhelmed" ? "M78 49 Q87 39 96 48 M105 48 Q116 38 126 48" : "M79 57 Q88 51 97 56 M105 56 Q116 51 126 57"}
         fill="none"
@@ -450,25 +452,21 @@ const MansionInterior: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const MansionGarage: React.FC<{ frame: number }> = ({ frame }) => {
-  const track = reveal(frame, 0, 59);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
-      <Defs />
-      <rect width={W} height={H} fill="#D7D5D0" />
-      <path d="M0 0 H1080 V250 L0 431Z" fill="#E9E8E3" />
-      <path d="M0 219 L1080 120 V1314 L0 1400Z" fill="#C4C5C3" stroke="#979B9D" strokeWidth="11" />
-      <path d="M38 278 L1044 192 M45 453 L1040 361 M51 633 L1038 534" stroke="#9EA2A3" strokeWidth="9" opacity=".48" />
-      <path d="M86 245 L85 1128 M333 226 L333 1095 M589 204 L589 1074 M851 181 L851 1051" stroke="#ECEBE5" strokeWidth="17" />
-      <path d="M0 1278 L1080 1123 V1920 H0Z" fill="#70777E" />
-      <path d="M0 1278 L1080 1123 V1920 H0Z" fill="url(#marble-veins)" opacity=".6" />
-      <path d="M0 1470 L1080 1326 M0 1700 L1080 1552" stroke="#3B4149" strokeWidth="8" opacity=".53" />
-      <path d="M177 1920 L519 1185 M528 1920 L593 1174 M0 1912 L518 1186 M1080 1874 L594 1174" stroke="#C6C9C6" strokeWidth="7" opacity=".4" />
-      <Car x={-82 - track * 185} y={1055} scale={0.57} color="silver" />
-      <Car x={612 - track * 185} y={1010} scale={0.58} color="red" facing="left" />
-      <Car x={135} y={1370} scale={0.8} color="black" />
-      <LuxuryAlex x={400 + track * 90} y={1178} scale={1.03} pose="walk" face="curious" frame={frame} />
-      <path d="M95 1178 Q540 1085 1008 1178" fill="none" stroke="#F3D38C" strokeWidth="6" opacity=".36" />
-    </svg>
+    <GarageReveal
+      frame={frame}
+      character={
+        <LuxuryAlex
+          x={5}
+          y={1195}
+          scale={1.02}
+          pose="reach"
+          face="happy"
+          look={0.8}
+          frame={frame}
+        />
+      }
+    />
   );
 };
 
@@ -519,7 +517,7 @@ export const BirthdayMillionaireClip3: React.FC = () => {
       {frame >= 90 && frame < 150 ? <MansionInterior frame={frame - 90} /> : null}
       {frame >= 150 && frame < 210 ? <MansionGarage frame={frame - 150} /> : null}
       {frame >= 210 ? <DriverCar frame={frame - 210} /> : null}
-      <OpeningImage src="birthday/clip2-final.png" frame={frame} />
+      <OpeningImage src="birthday/clip2-final-v2.png" frame={frame} />
     </AbsoluteFill>
   );
 };
