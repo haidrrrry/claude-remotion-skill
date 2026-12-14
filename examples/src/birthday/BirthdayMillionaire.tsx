@@ -103,13 +103,6 @@ const BedroomBase: React.FC<{ frame: number; wide?: boolean }> = ({ frame, wide 
         <rect x="216" y="260" width="8" height="530" fill="#D9C9AF" opacity=".8" />
       </g>
       <g>
-        <path d="M858 295 L1024 280 L1025 910 L858 923Z" fill="#805739" stroke="#62442D" strokeWidth="10" />
-        <path d="M878 319 L1004 308 L1005 876 L878 887Z" fill="#A8794E" stroke="#D2A271" strokeWidth="7" />
-        <path d="M893 342 L989 334 L990 536 L893 545Z M893 574 L990 566 L991 850 L893 858Z" fill="none" stroke="#855A3B" strokeWidth="8" />
-        <circle cx="984" cy="602" r="11" fill="#E5C17A" stroke="#49382B" strokeWidth="4" />
-      </g>
-
-      <g>
         <path d="M548 1015 L1045 983 L1042 1076 L548 1108Z" fill="url(#wood)" stroke="#63422D" strokeWidth="8" />
         <path d="M575 1090 L609 1090 L603 1402 L567 1402Z M988 1068 L1022 1068 L1030 1370 L994 1370Z" fill="#70492F" />
         <path d="M551 1127 L1039 1097 L1037 1268 L552 1298Z" fill="#91613D" stroke="#63422D" strokeWidth="6" />
@@ -584,7 +577,7 @@ export const GarageReveal: React.FC<{ frame: number; character: React.ReactNode 
       <ellipse cx="850" cy="1405" rx="325" ry="167" fill="#E5B778" opacity={.07 + awe * .07} />
       <g transform={`translate(0 ${cameraLift})`}>
         <FrontSupercar x={218} y={1170} scale={0.82} paint="#171B21" accent="#CF4639" />
-        <FrontSupercar x={638} y={1170} scale={0.82} paint="#AEB8BB" accent="#315D70" />
+        <FrontSupercar x={638} y={1170} scale={0.82} paint="#11151A" accent="#434A52" />
         {character}
       </g>
       <path d="M0 0 H1080 V1920 H0Z" fill="#E8C991" opacity=".025" />
@@ -656,7 +649,7 @@ const Clip2: React.FC = () => {
       </AbsoluteFill>
       {frame < 13 ? (
         <AbsoluteFill style={{ opacity: startImageOpacity }}>
-          <Img src={staticFile("birthday/clip1-final.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          <Img src={staticFile("birthday/clip1-final-v2.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>
