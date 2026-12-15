@@ -9,7 +9,12 @@
     "render:profile": "remotion render src/index.ts HaidrrrryPromo out/profile-promo.mp4 --codec h264 --crf 16",
     "render:focuscat": "remotion render src/index.ts FocusCatPromo out/focus-cat-promo.mp4 --codec h264 --crf 16",
     "render:selffix": "remotion render src/index.ts SelfFix out/self-fix.mp4 --codec h264 --crf 16",
-    "render:codeedit": "remotion render src/index.ts CodeEdit out/code-edit.mp4 --codec h264 --crf 16"
+    "render:codeedit": "remotion render src/index.ts CodeEdit out/code-edit.mp4 --codec h264 --crf 16",
+    "render:birthday:clip1": "remotion render src/birthday/index.ts BirthdayMillionaireClip1 out/birthday-millionaire-clip-1.mp4 --codec h264 --crf 16 --overwrite",
+    "render:birthday:clip2": "remotion render src/birthday/index.ts BirthdayMillionaireClip2 out/birthday-millionaire-clip-2.mp4 --codec h264 --crf 16 --overwrite",
+    "render:birthday:clip3": "remotion render src/birthday/index.ts BirthdayMillionaireClip3 out/birthday-millionaire-clip-3.mp4 --codec h264 --crf 16 --overwrite",
+    "render:birthday:clip4": "remotion render src/birthday/index.ts BirthdayMillionaireClip4 out/birthday-millionaire-clip-4.mp4 --codec h264 --crf 16 --overwrite",
+    "render:birthday:clip5": "remotion render src/birthday/index.ts BirthdayMillionaireClip5 out/birthday-millionaire-clip-5.mp4 --codec h264 --crf 16 --overwrite"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
