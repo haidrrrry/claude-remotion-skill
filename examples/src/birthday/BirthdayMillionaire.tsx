@@ -552,35 +552,36 @@ export const GarageReveal: React.FC<{ frame: number; character: React.ReactNode 
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" height="100%">
       <defs>
         <linearGradient id="garage-wall" x1="0" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor="#58646E" />
-          <stop offset="1" stopColor="#202A33" />
+          <stop offset="0" stopColor="#252B31" />
+          <stop offset=".52" stopColor="#11161B" />
+          <stop offset="1" stopColor="#080B0F" />
         </linearGradient>
         <linearGradient id="garage-floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#64717A" />
-          <stop offset="1" stopColor="#252D33" />
+          <stop offset="0" stopColor="#3B4248" />
+          <stop offset="1" stopColor="#14181D" />
+        </linearGradient>
+        <linearGradient id="garage-light" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#E7C77C" stopOpacity=".84" />
+          <stop offset="1" stopColor="#E7C77C" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <rect width={WIDTH} height={HEIGHT} fill="#202830" />
-      <path d="M0 0 H1080 V215 H0Z" fill="#161D24" />
+      <rect width={WIDTH} height={HEIGHT} fill="#090C10" />
+      <path d="M0 0 H1080 V215 H0Z" fill="#07090D" />
       <path d="M0 215 H1080 V1080 H0Z" fill="url(#garage-wall)" />
-      <path d="M74 285 H1006 V892 H74Z" fill="#17222B" stroke="#98A3A6" strokeWidth="18" />
-      <path d="M101 312 H979 V866 H101Z" fill="#28404C" />
-      <path d="M101 727 L196 652 L287 694 L385 571 L478 639 L570 535 L661 617 L770 488 L979 620 V866 H101Z" fill="#1D303C" />
-      <path d="M101 770 L214 720 L311 755 L421 659 L531 716 L648 621 L769 693 L880 608 L979 672 V866 H101Z" fill="#243845" />
-      <path d="M312 312 V866 M531 312 V866 M751 312 V866 M101 590 H979" stroke="#9AA9AC" strokeWidth="12" opacity=".82" />
-      <path d="M0 234 H1080 M0 1018 H1080" stroke="#D2C7AE" strokeWidth="8" opacity=".34" />
-      <path d="M85 148 H333 M405 148 H676 M746 148 H995" stroke="#FFF0CF" strokeWidth="13" strokeLinecap="round" />
+      <path d="M0 215 H1080 M0 1048 H1080" stroke="#59616A" strokeWidth="8" opacity=".38" />
+      <path d="M178 270 V1010 M540 270 V1010 M902 270 V1010" stroke="#343B42" strokeWidth="9" opacity=".62" />
+      <path d="M188 365 V718 M550 365 V718 M912 365 V718" stroke="#171D22" strokeWidth="4" opacity=".9" />
+      <path d="M127 235 H953 V258 H127Z" fill="url(#garage-light)" opacity=".38" />
+      <path d="M185 229 H895 M185 1073 H895" stroke="#D4BC7E" strokeWidth="11" strokeLinecap="round" opacity=".55" />
       <path d="M0 1078 Q540 1134 1080 1078 V1920 H0Z" fill="url(#garage-floor)" />
-      <path d="M0 1260 Q540 1314 1080 1260 M0 1495 Q540 1542 1080 1495 M0 1744 Q540 1781 1080 1744" fill="none" stroke="#AAB0AE" strokeWidth="5" opacity=".27" />
-      <path d="M116 1920 L430 1104 M394 1920 L498 1110 M690 1920 L583 1110 M1006 1920 L650 1104" fill="none" stroke="#B1B8B8" strokeWidth="5" opacity=".2" />
-      <ellipse cx="450" cy="1405" rx="325" ry="167" fill="#F0D8A0" opacity={.08 + awe * .08} />
-      <ellipse cx="850" cy="1405" rx="325" ry="167" fill="#E5B778" opacity={.07 + awe * .07} />
+      <path d="M0 1260 Q540 1314 1080 1260 M0 1495 Q540 1542 1080 1495 M0 1744 Q540 1781 1080 1744" fill="none" stroke="#737A80" strokeWidth="5" opacity=".2" />
+      <path d="M116 1920 L430 1104 M394 1920 L498 1110 M690 1920 L583 1110 M1006 1920 L650 1104" fill="none" stroke="#9CA2A4" strokeWidth="5" opacity=".16" />
+      <ellipse cx="540" cy="1405" rx="390" ry="167" fill="#F0D8A0" opacity={.1 + awe * .12} />
       <g transform={`translate(0 ${cameraLift})`}>
-        <FrontSupercar x={218} y={1170} scale={0.82} paint="#171B21" accent="#CF4639" />
-        <FrontSupercar x={638} y={1170} scale={0.82} paint="#11151A" accent="#434A52" />
+        <FrontSupercar x={430} y={1170} scale={1.02} paint="#11151A" accent="#9F3933" />
         {character}
       </g>
-      <path d="M0 0 H1080 V1920 H0Z" fill="#E8C991" opacity=".025" />
+      <path d="M0 0 H1080 V1920 H0Z" fill="#E8C991" opacity=".012" />
     </svg>
   );
 };
