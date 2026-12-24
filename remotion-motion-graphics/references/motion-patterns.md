@@ -234,13 +234,62 @@ Cut on the music beat: framesPerBeat = fps * 60 / BPM. Place scene cuts and hits
 on multiples of it. Background music -18dB under SFX/VO.
 
 ## 17. Word-synced captions over footage
-For speech footage: get word timestamps (Whisper or `@remotion/install-whisper-cpp`),
-then map to `<Sequence>` per caption group using `@remotion/captions`:
+
+Use timestamps in milliseconds from the start of the footage. Each
+`Sequence` gives its children a local frame counter. Add the sequence's
+start frame before comparing that counter with the original word
+timestamps. When the clip is part of a larger composition, keep the
+overlay and its footage in the same parent sequence.
+
 ```tsx
-import { createTikTokStyleCaptions } from "@remotion/captions";
-const { pages } = createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: 1200 });
-// render each page in a Sequence from msToFrame(page.startMs),
-// highlight the active token by comparing currentTime to token timestamps
+import { createTikTokStyleCaptions, type Caption, type TikTokPage } from "@remotion/captions";
+import { Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { theme } from "./theme";
+
+const CaptionWords = ({ page, startFrame }: { page: TikTokPage; startFrame: number }) => {
+  const { fps } = useVideoConfig();
+  const timeMs = ((startFrame + useCurrentFrame()) * 1000) / fps;
+
+  return (
+    <div style={{
+      position: "absolute", top: "65%", left: "10%", right: "10%",
+      textAlign: "center", whiteSpace: "pre-wrap",
+      font: `800 48px ${theme.fonts.display}, sans-serif`,
+    }}>
+      {page.tokens.map((token, index) => (
+        <span key={index} style={{
+          color: token.fromMs <= timeMs && timeMs < token.toMs
+            ? theme.colors.primary
+            : theme.colors.text,
+        }}>
+          {token.text}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+export const CaptionOverlay = ({ captions }: { captions: Caption[] }) => {
+  const { fps } = useVideoConfig();
+  const frameAt = (ms: number) => Math.ceil((ms * fps) / 1000);
+  const { pages } = createTikTokStyleCaptions({
+    captions, combineTokensWithinMilliseconds: 1200,
+  });
+
+  return pages.map((page) => {
+    const start = frameAt(page.startMs);
+    const end = frameAt(page.startMs + page.durationMs);
+    if (end <= start) return null;
+    return (
+      <Sequence key={page.startMs} from={start} durationInFrames={end - start} layout="none">
+        <CaptionWords page={page} startFrame={start} />
+      </Sequence>
+    );
+  });
+};
 ```
-Style: heavy display weight, 2–4 words per page, active word in theme.colors.primary,
-positioned at ~65% height (inside the 9:16 safe zone).
+
+Ceiling both boundaries displays a page on frames whose timestamps fall
+inside its interval. For example, a page at 1,250 ms starts at frame 30 at
+24 fps and frame 38 at 30 fps. For trimmed footage, shift the word
+timestamps by the trim offset before grouping them.
